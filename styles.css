@@ -14,7 +14,7 @@
                  0 8px 24px rgba(28, 27, 25, .05);
 
   --measure: none;       /* text fills the page width, so every section lines up */
-  --page:    54rem;      /* max content width */
+  --page:    62rem;      /* max content width */
   --gutter:  clamp(1.25rem, 5vw, 3rem);
 
   color-scheme: light;
