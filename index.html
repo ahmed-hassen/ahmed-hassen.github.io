@@ -168,6 +168,32 @@
     <div class="cards">
 
       <article class="card card-featured">
+        <div class="card-media">
+          <video controls autoplay muted loop playsinline preload="auto" data-speed="2" src="rl-video.mp4"
+                 aria-label="Video of the reinforcement learning variable admittance control policy">
+            Your browser can't play this video. <a href="rl-video.mp4">Download it instead.</a>
+          </video>
+        </div>
+        <h3 class="card-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</h3>
+        <p class="card-venue">
+          Hassen, Arashpour &amp; Abdi &middot; Under review, <em>IEEE Transactions on Automation Science and Engineering</em>
+        </p>
+        <p class="card-body">
+          Contact-rich facade installation formulated as a variable admittance
+          control problem. A Soft Actor-Critic policy learns 6D Cartesian
+          stiffness gains online to regulate contact force, with passivity-inspired
+          energy constraints and force-limiting overrides for safety. It was
+          benchmarked against PPO, TD3 and DDPG in MuJoCo, and the selected SAC
+          policy reached 93.8% success and transferred zero-shot to a UR5 testbed.
+        </p>
+        <ul class="tags tags-sm">
+          <li>Reinforcement learning</li>
+          <li>Admittance control</li>
+          <li>Sim-to-real</li>
+        </ul>
+      </article>
+
+      <article class="card card-featured">
         <a class="card-media" href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">
           <img src="facnet.jpg" width="1000" height="553" loading="lazy"
                alt="Pipeline: an RGB image goes through FacNet to a segmentation map, PostSeg finds the 2D slot centre, and 3D position estimation combines it with depth and camera calibration to give the target's X, Y, Z position">
@@ -247,32 +273,6 @@
           <a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a>
           <a href="6d-pose.pdf">PDF</a>
         </div>
-      </article>
-
-      <article class="card card-featured">
-        <div class="card-media">
-          <video controls autoplay muted loop playsinline preload="auto" data-speed="2" src="rl-video.mp4"
-                 aria-label="Video of the reinforcement learning variable admittance control policy">
-            Your browser can't play this video. <a href="rl-video.mp4">Download it instead.</a>
-          </video>
-        </div>
-        <h3 class="card-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</h3>
-        <p class="card-venue">
-          Hassen, Arashpour &amp; Abdi &middot; Under review, <em>IEEE Transactions on Automation Science and Engineering</em>
-        </p>
-        <p class="card-body">
-          Contact-rich facade installation formulated as a variable admittance
-          control problem. A Soft Actor-Critic policy learns 6D Cartesian
-          stiffness gains online to regulate contact force, with passivity-inspired
-          energy constraints and force-limiting overrides for safety. It was
-          benchmarked against PPO, TD3 and DDPG in MuJoCo, and the selected SAC
-          policy reached 93.8% success and transferred zero-shot to a UR5 testbed.
-        </p>
-        <ul class="tags tags-sm">
-          <li>Reinforcement learning</li>
-          <li>Admittance control</li>
-          <li>Sim-to-real</li>
-        </ul>
       </article>
 
     </div>
