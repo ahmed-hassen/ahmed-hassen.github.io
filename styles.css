@@ -554,7 +554,7 @@ code {
   color: var(--accent);
 }
 .hero .hero-tagline { margin-bottom: 0; }
-.hero .hero-links { margin-bottom: 0; }
+.hero .hero-links { margin-bottom: 1.25rem; }
 
 /* ---------------------------------------------------------------
    Wide screens: the navigation becomes a fixed sidebar on the left.
@@ -614,12 +614,23 @@ code {
 }
 
 .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .3rem 1.25rem;
-  margin: 0 0 1rem;
+  margin: 0 0 .6rem;
   font-size: .925rem;
   color: var(--text-muted);
 }
-.hero .hero-meta .hero-links { margin: 0; font-size: inherit; gap: .3rem 1.25rem; }
+
+/* About text spans the full width */
+.about { grid-template-columns: minmax(0, 1fr); }
+
+/* Centred hero: photo, name, role, location, links, summary */
+/* Comes after the earlier .hero rules, so it overrides the side-by-side
+   layout on wide screens too. */
+.hero {
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 1.25rem;
+}
+.hero .hero-links { justify-content: center; }
+.hero .hero-tagline { max-width: 46rem; margin-inline: auto; }
