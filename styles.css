@@ -548,7 +548,7 @@ code {
   font-size: clamp(2rem, 6.5vw, 3rem);
 }
 .hero-role {
-  margin: 0 0 1rem;
+  margin: 0 0 .2rem;
   font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   font-weight: 600;
   color: var(--accent);
@@ -611,4 +611,10 @@ code {
     background: var(--accent-soft);
     font-weight: 600;
   }
+}
+
+.hero-meta {
+  margin: 0 0 1rem;
+  font-size: .925rem;
+  color: var(--text-muted);
 }
