@@ -19,7 +19,7 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -47,18 +47,19 @@
   <section class="hero" id="top">
     <!-- <p class="hero-eyebrow">Hi, I'm</p> -->
     <div class="hero-text">
-    <ul class="hero-links">
-      <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
-      <li><a href="https://linkedin.com/in/ahassenshen" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://scholar.google.com/citations?user=5OYkOe0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>
-      <!-- <li><a href="Resume.pdf" target="_blank" rel="noopener">Resume</a></li> -->
-    </ul>
-    <p class="hero-tagline">
-      Machine learning and robotics engineer at Coaxial AI and Ph.D. candidate in robotics
-      and computer vision at Monash University. I take models from data to
-      real robots: data pipelines, perception, reinforcement and imitation
-      learning, and sim-to-real deployment for contact-rich manipulation.
-    </p>
+      <h1 class="hero-title">Ahmed Yimam Hassen</h1>
+      <p class="hero-role">Machine Learning &amp; Robotics Engineer</p>
+      <p class="hero-tagline">
+        I take robot learning from data to real hardware: data pipelines,
+        perception, reinforcement and imitation learning, and sim-to-real
+        deployment for contact-rich manipulation. ML engineer at Coaxial AI
+        and Ph.D. candidate at Monash University.
+      </p>
+      <ul class="hero-links">
+        <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
+        <li><a href="https://linkedin.com/in/ahassenshen" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=5OYkOe0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>
+      </ul>
     </div>
     <img class="hero-photo" src="profile.jpg" width="160" height="160"
          alt="Portrait of Ahmed Yimam Hassen">
@@ -69,17 +70,20 @@
     <div class="about">
       <div class="about-text">
         <p>
-          My research is on Physical AI: getting robots to see, decide and
-          apply the right force in real environments. My Ph.D. work applies
-          this to robotic curtain wall installation on high-rise buildings,
-          covering lightweight segmentation, markerless 6D pose estimation and
-          safe, compliant control learned with reinforcement learning.
+          I build the systems that get robots working in the real world:
+          collecting and curating data, training perception and control
+          policies, and taking them from simulation onto physical hardware.
+          At Coaxial AI I work on AI-enabled robots for data centre
+          construction, building the manipulation stack and the training and
+          inference pipeline for vision-language-action policies.
         </p>
         <p>
-          I come from mechanical, aerospace and control engineering, and I'm
-          increasingly interested in vision-language-action models and
-          imitation learning for generalist manipulation. I also teach
-          engineering at Monash and co-supervise student research projects.
+          My Ph.D. at Monash applies the same approach to robotic curtain wall
+          installation: lightweight segmentation, markerless pose estimation,
+          and safe, compliant control learned with reinforcement learning and
+          deployed zero-shot on a UR5. I come from mechanical, aerospace and
+          control engineering, and I also teach and mentor engineering
+          students.
         </p>
       </div>
       <div class="about-skills">
@@ -93,13 +97,6 @@
           <li>MuJoCo</li>
           <li>Isaac Lab</li>
           <li>ROS 2</li>
-          <li>Teleoperation</li>
-          <li>Computer vision</li>
-          <li>Python</li>
-          <li>C++</li>
-          <li>Docker</li>
-          <li>AWS</li>
-          <li>Hugging Face</li>
         </ul>
       </div>
     </div>
@@ -108,16 +105,18 @@
   <section class="section" id="skills">
     <h2 class="section-title">Skills</h2>
     <dl class="skills">
-      <dt>Simulation and learning</dt>
-      <dd>MuJoCo, Isaac Lab, Gymnasium, Stable-Baselines3, sim-to-real transfer</dd>
+      <dt>ML workflow</dt>
+      <dd>Automated data pipelines, dataset curation and quality gates, benchmarking and model selection, training and fine-tuning, latency profiling, quantisation/pruning, synthetic data</dd>
+      <dt>ML and computer vision</dt>
+      <dd>PyTorch, OpenCV, CNNs, Vision Transformers, YOLO, VLMs, VLA models, Diffusion Policy, ACT</dd>
+      <dt>RL and simulation</dt>
+      <dd>MuJoCo, Isaac Sim/Isaac Lab, Gymnasium, Stable-Baselines3, SAC/PPO/TD3/DDPG, sim-to-real transfer</dd>
       <dt>Robotics and control</dt>
-      <dd>Impedance and admittance control, fuzzy logic control, force/torque control, trajectory optimization, robot kinematics and dynamics, ROS/ROS 2, MoveIt</dd>
-      <dt>Computer vision and AI</dt>
-      <dd>Semantic segmentation, 6D pose estimation, PyTorch, Detectron2, MMSegmentation, dataset collection and annotation, model training and evaluation</dd>
-      <dt>Programming and tools</dt>
-      <dd>Python, C++, MATLAB, Linux, Docker, Git, LaTeX, SolidWorks</dd>
-      <dt>Engineering</dt>
-      <dd>Mechanical design, sensor integration, system modelling</dd>
+      <dd>ROS/ROS 2, MoveIt, impedance and admittance control, force/torque control, PID, teleoperation</dd>
+      <dt>Hardware</dt>
+      <dd>UR5, Anvil OpenArm v2, 6-axis F/T sensors, vacuum grippers, RGB cameras, real-time control loops</dd>
+      <dt>Engineering and tools</dt>
+      <dd>Python, C++, Linux, Docker, Git, AWS (S3), Hugging Face, cloud GPU training, MATLAB, SolidWorks, LaTeX</dd>
     </dl>
   </section>
 
@@ -147,37 +146,22 @@
           <h3 class="timeline-role">Ph.D. Researcher</h3>
           <p class="timeline-org">Monash University, Australia</p>
           <ul class="timeline-list">
-            <li>Developed a lightweight semantic segmentation network (LANet) for curtain wall frame detection, achieving 84.26% mIoU at 1.92M parameters and 262 FPS (GPU) &mdash; matching heavier baselines at 1/7th the parameter count for on-site edge deployment.</li>
-            <li>Built a markerless, monocular 6D pose estimation pipeline for robotic facade assembly, reaching 2.24 mm median in-plane and 11.59 mm median 3D translation error with 4.91&deg; median orientation error across 36 target cases, and reduced downstream PnP solver error by 6.7&times; (translation) and 14.3&times; (rotation) via a learned SE(3) residual correction network.</li>
-            <li>Designed a safety-aware reinforcement learning framework for variable admittance control in contact-rich assembly, benchmarking SAC, PPO, TD3, and DDPG; the selected SAC policy reached 93.8% success and transferred zero-shot to a UR5 testbed.</li>
-            <li>Developed high-fidelity, simulation-based robotic environments using MuJoCo, Gymnasium, and Python to test contact-rich manipulation and assembly tasks.</li>
-            <li>Author peer-reviewed journal and conference papers on robotic perception, pose estimation, and manipulation, managing the full publication process from experimentation to submission and revision.</li>
-            <li>Collected and annotated image and sensor datasets (10,000-sample pose-error set; 9,191-image hybrid segmentation set) to train and validate computer vision and semantic segmentation models.</li>
+            <li>Built automated data pipelines producing a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset, with rejection gates to filter bad samples.</li>
+            <li>Benchmarked DINOv3 ViTs, YOLO detectors and PIDNet against latency and accuracy targets; delivered a vision stack (segmentation + 6D pose) running under 100 ms end-to-end.</li>
+            <li>Deployed an RL control policy zero-shot from MuJoCo to a physical UR5 through a containerised (Docker) ROS 2 control interface. See <a href="#publications">publications</a> for details.</li>
           </ul>
         </div>
       </li>
 
       <li class="timeline-item">
-        <div class="timeline-meta">Jul 2025 &ndash; Present</div>
+        <div class="timeline-meta">Jul 2024 &ndash; Present</div>
         <div class="timeline-body">
-          <h3 class="timeline-role">Assistant Lecturer (part-time)</h3>
+          <h3 class="timeline-role">Assistant Lecturer &amp; Teaching Associate (part-time)</h3>
           <p class="timeline-org">Monash University, Australia</p>
           <p class="timeline-desc">
-            Design engineering tutorials, exam problems and assessment rubrics,
-            and give students feedback and consultation on control theory and
-            mathematics.
-          </p>
-        </div>
-      </li>
-
-      <li class="timeline-item">
-        <div class="timeline-meta">Jul &ndash; Dec 2024</div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">Teaching Associate (casual)</h3>
-          <p class="timeline-org">Monash University, Australia</p>
-          <p class="timeline-desc">
-            Ran laboratory sessions and tutorials for undergraduate engineering
-            courses.
+            Teach undergraduate control and dynamics units (see
+            <a href="#teaching">Teaching</a>), mentor final-year capstone
+            students and co-supervise an incoming Ph.D. researcher.
           </p>
         </div>
       </li>

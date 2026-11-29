@@ -541,3 +541,17 @@ code {
   font-size: .875rem;
 }
 .site-footer p { margin: 0; }
+
+/* Name and role in the hero */
+.hero .hero-title {
+  margin: 0 0 .25rem;
+  font-size: clamp(2rem, 6.5vw, 3rem);
+}
+.hero-role {
+  margin: 0 0 1rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+  color: var(--accent);
+}
+.hero .hero-tagline { margin-bottom: 1.25rem; }
+.hero .hero-links { margin-bottom: 0; }
