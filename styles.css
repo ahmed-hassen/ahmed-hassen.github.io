@@ -561,31 +561,37 @@ code {
    Phones and tablets keep the top bar.
    --------------------------------------------------------------- */
 @media (min-width: 72rem) {
-  body { padding-left: 14rem; }
+  /* Sidebar (12rem) + content (--page) are centred together, so the
+     menu sits right beside the main column. */
+  main, .site-footer {
+    max-width: var(--page);
+    margin-left: max(12rem, calc((100% - var(--page) - 12rem) / 2 + 12rem));
+    margin-right: auto;
+  }
+  .site-footer { padding-inline: var(--gutter); }
   .hero { padding-top: 2.25rem; }
 
   .site-header {
     position: fixed;
     top: 0;
     bottom: 0;
-    left: 0;
-    width: 14rem;
+    left: max(0px, calc((100% - var(--page) - 12rem) / 2));
+    width: 12rem;
     border-bottom: 0;
-    border-right: 1px solid var(--border);
     backdrop-filter: none;
-    background: var(--bg);
+    background: transparent;
   }
   .site-header.is-stuck { border-bottom-color: transparent; }
 
   .nav {
     max-width: none;
     margin: 0;
-    padding: 2.25rem 1.75rem;
+    padding: 2.6rem 0 2rem 1.25rem;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.75rem;
   }
-  .nav-brand { margin-right: 0; }
+  .nav-brand { display: none; }
 
   .nav-links {
     flex-direction: column;
