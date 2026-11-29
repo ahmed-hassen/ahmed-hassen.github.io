@@ -553,7 +553,7 @@ code {
   font-weight: 600;
   color: var(--accent);
 }
-.hero .hero-tagline { margin-bottom: 1.25rem; }
+.hero .hero-tagline { margin-bottom: 0; }
 .hero .hero-links { margin-bottom: 0; }
 
 /* ---------------------------------------------------------------
@@ -614,7 +614,12 @@ code {
 }
 
 .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1.25rem;
   margin: 0 0 1rem;
   font-size: .925rem;
   color: var(--text-muted);
 }
+.hero .hero-meta .hero-links { margin: 0; font-size: inherit; gap: .3rem 1.25rem; }
