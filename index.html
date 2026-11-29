@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ahmed Yimam Hassen — Robotics and Computer Vision Researcher</title>
-<meta name="description" content="Ph.D. researcher at Monash University working on robot perception and learning-based control: semantic segmentation, 6D pose estimation and reinforcement learning for contact-rich manipulation.">
+<title>Ahmed Yimam Hassen — Machine Learning and Robotics Engineer</title>
+<meta name="description" content="Machine learning and robotics engineer at Coaxial AI and Ph.D. candidate at Monash University, taking robot learning from data to real hardware: perception, reinforcement and imitation learning, and sim-to-real deployment for contact-rich manipulation.">
 
-<meta property="og:title" content="Ahmed Yimam Hassen — Robotics and Computer Vision Researcher">
-<meta property="og:description" content="Ph.D. researcher at Monash University working on robot perception and learning-based control.">
+<meta property="og:title" content="Ahmed Yimam Hassen — Machine Learning and Robotics Engineer">
+<meta property="og:description" content="Machine learning and robotics engineer at Coaxial AI and Ph.D. candidate at Monash University.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahmed-hassen.github.io/">
 <meta property="og:image" content="https://ahmed-hassen.github.io/profile-share.jpg">
@@ -54,10 +54,10 @@
       <!-- <li><a href="Resume.pdf" target="_blank" rel="noopener">Resume</a></li> -->
     </ul>
     <p class="hero-tagline">
-      Ph.D. researcher in robotics and computer vision at Monash University.
-      I work on perception and learning-based control for contact-rich
-      manipulation, from segmentation and 6D pose estimation to reinforcement
-      learning and sim-to-real transfer.
+      Machine learning and robotics engineer at Coaxial AI and Ph.D. candidate in robotics
+      and computer vision at Monash University. I take models from data to
+      real robots: data pipelines, perception, reinforcement and imitation
+      learning, and sim-to-real deployment for contact-rich manipulation.
     </p>
     </div>
     <img class="hero-photo" src="profile.jpg" width="160" height="160"
@@ -233,6 +233,22 @@
   <section class="section" id="experience">
     <h2 class="section-title">Experience</h2>
     <ol class="timeline">
+
+      <li class="timeline-item">
+        <div class="timeline-meta">Nov 2026 &ndash; Present</div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">ML Engineer, Robotics</h3>
+          <p class="timeline-org">Coaxial AI &mdash; AI-enabled robots for data centre construction</p>
+          <ul class="timeline-list">
+            <li>Worked with a senior ML engineer to develop the end-to-end ML training and inference pipeline: teleoperation data collection, dataset storage on AWS S3 and Hugging Face, VLA training on cloud GPUs, and the inference pipeline that runs the trained policy on the robot.</li>
+            <li>Built the manipulation stack from scratch, from simulation to real hardware: developed the MuJoCo model and controllers, validated them in sim, and deployed them on the physical Anvil OpenArm v2, with detailed documentation so teammates can run and extend it.</li>
+            <li>Acted as the bridge between the ML and mechatronics engineering teams, translating hardware constraints into learning requirements and agreeing integration ownership.</li>
+            <li>Showed through simulation that classical control was insufficient for contact-rich search and insertion, saving roughly three weeks of hardware effort and moving the team to a hybrid classical&ndash;learning approach with an Isaac Lab digital twin as a fallback.</li>
+            <li>Wrote and pitched a staged cable-insertion pipeline (perceive, grasp, transport, align, insert) with ChArUco-based socket pose estimation, and defined failure-mode classification that separates perception failures from insertion failures.</li>
+            <li>Assessed compute options (cloud GPUs vs in-house hardware) for simulation and VLA training against cost and team needs; designed a mount for a 6-axis F/T sensor.</li>
+          </ul>
+        </div>
+      </li>
 
       <li class="timeline-item">
         <div class="timeline-meta">2024 &ndash; 2027</div>
