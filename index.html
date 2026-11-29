@@ -30,11 +30,11 @@
     <a class="nav-brand" href="#top">Ahmed Yimam Hassen</a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
     </ul>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <span class="menu-toggle-bars" aria-hidden="true"></span>
@@ -99,135 +99,22 @@
         </ul>
       </div>
     </div>
-
-    <h3 class="subhead">Research interests</h3>
-    <ul class="pub-list">
-      <li>Generalisable, data-efficient robot learning for contact-rich manipulation across diverse tasks and object geometries</li>
-      <li>Safe, compliant control for physical human-robot interaction and collaboration in shared workspaces</li>
-      <li>End-to-end perception-to-action learning, including vision-language-action models</li>
-      <li>Learning-based and adaptive control, including reinforcement learning for manipulation</li>
-      <li>Computer vision, semantic segmentation, pose estimation and sim-to-real transfer</li>
-    </ul>
   </section>
 
-  <section class="section" id="publications">
-    <h2 class="section-title">Publications</h2>
-    <div class="cards">
-
-      <article class="card card-featured">
-        <a class="card-media" href="lanet.pdf">
-          <img src="lanet.jpg" width="574" height="204" loading="lazy"
-               alt="LANet architecture: input, stem, MBConv stages, an efficient transformer stage, two channel attention modules and a segmentation head">
-        </a>
-        <h3 class="card-title">Lightweight segmentation model for automated facade installation in high-rise buildings</h3>
-        <p class="card-venue">
-          Hassen, Arashpour &amp; Abdi &middot; <em>Advanced Engineering Informatics</em>, 2025
-        </p>
-        <p class="card-body">
-          LANet, a lightweight attention network that segments curtain wall
-          module frames so a robot can find installation locations. It reaches
-          84.26% mIoU with 1.92M parameters at 262 FPS on GPU and 19 FPS on
-          CPU, matching heavier baselines at about one-seventh the parameters.
-        </p>
-        <ul class="tags tags-sm">
-          <li>Semantic segmentation</li>
-          <li>Transformer</li>
-          <li>Construction robotics</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Read the paper</a>
-          <a href="lanet.pdf">PDF</a>
-        </div>
-      </article>
-
-      <article class="card card-featured">
-        <a class="card-media" href="6d-pose.pdf">
-          <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
-               alt="Two-stage pipeline: LANet segments the input image, then rule-based corner extraction and a PnP solver estimate the reference panel pose, which is propagated to the target slot">
-        </a>
-        <h3 class="card-title">Lightweight vision-based 6D pose estimation of curtain wall module installation slot</h3>
-        <p class="card-venue">
-          Hassen, Arashpour &amp; Abdi &middot; <em>Expert Systems with Applications</em>, 2026
-        </p>
-        <p class="card-body">
-          A markerless, monocular pipeline for locating where a curtain wall
-          module goes. LANet segments the scene, corners are extracted with a
-          rule-based algorithm, and a PnP solver estimates the pose of a
-          reference panel that is propagated to the target slot. A learned
-          SE(3) residual correction cuts PnP translation error about 6.7&times;
-          and rotation error about 14.3&times;.
-        </p>
-        <ul class="tags tags-sm">
-          <li>6D pose estimation</li>
-          <li>PnP</li>
-          <li>Construction robotics</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a>
-          <a href="6d-pose.pdf">PDF</a>
-        </div>
-      </article>
-
-      <article class="card card-featured">
-        <div class="card-media">
-          <video controls autoplay muted loop playsinline preload="auto" data-speed="2" src="rl-video.mp4"
-                 aria-label="Video of the reinforcement learning variable admittance control policy">
-            Your browser can't play this video. <a href="rl-video.mp4">Download it instead.</a>
-          </video>
-        </div>
-        <h3 class="card-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</h3>
-        <p class="card-venue">
-          Hassen, Arashpour &amp; Abdi &middot; Under review, <em>IEEE Transactions on Automation Science and Engineering</em>
-        </p>
-        <p class="card-body">
-          Contact-rich facade installation formulated as a variable admittance
-          control problem. A Soft Actor-Critic policy learns 6D Cartesian
-          stiffness gains online to regulate contact force, with passivity-inspired
-          energy constraints and force-limiting overrides for safety. It was
-          benchmarked against PPO, TD3 and DDPG in MuJoCo, and the selected SAC
-          policy reached 93.8% success and transferred zero-shot to a UR5 testbed.
-        </p>
-        <ul class="tags tags-sm">
-          <li>Reinforcement learning</li>
-          <li>Admittance control</li>
-          <li>Sim-to-real</li>
-        </ul>
-      </article>
-
-    </div>
-
-    <!-- <h3 class="subhead">Under review</h3>
-    <ul class="pub-list">
-      <li>
-        Hassen, A. Y., Johns, B., Arashpour, M., &amp; Abdi, E.
-        Facade semantic segmentation for curtain wall installation robotics: a
-        markerless 3D pose estimation.
-        <em>Robotics and Autonomous Systems</em>.
-      </li>
-      <li>
-        Hassen, A. Y., Arashpour, M., &amp; Abdi, E.
-        Reinforcement learning-based variable admittance control for robotic
-        curtain wall module installation.
-        <em>IEEE Transactions on Automation Science and Engineering</em>.
-      </li>
-    </ul> -->
-
-    <h3 class="subhead">Conference papers</h3>
-    <ul class="pub-list">
-      <li>
-        Biyogo, N. V., Shi, P., Saeed, A., Hassen, A. Y., &amp; Babansoro, M.
-        (2023). Study on attitude deviation of spacecraft subjected to random
-        disturbance torque based on covariance analysis.
-        <em>6th International Conference on Aeronautical, Aerospace and
-        Mechanical Engineering (AAME)</em>.
-      </li>
-      <li>
-        Hassen, A. Y., &amp; Gong, S. (2022). Adaptive-fuzzy-logic-based
-        controller for attitude control of solar sail spacecraft.
-        <em>28th International Symposium on Space Flight Dynamics (ISSFD)</em>,
-        Beijing, China.
-      </li>
-    </ul>
+  <section class="section" id="skills">
+    <h2 class="section-title">Skills</h2>
+    <dl class="skills">
+      <dt>Simulation and learning</dt>
+      <dd>MuJoCo, Isaac Lab, Gymnasium, Stable-Baselines3, sim-to-real transfer</dd>
+      <dt>Robotics and control</dt>
+      <dd>Impedance and admittance control, fuzzy logic control, force/torque control, trajectory optimization, robot kinematics and dynamics, ROS/ROS 2, MoveIt</dd>
+      <dt>Computer vision and AI</dt>
+      <dd>Semantic segmentation, 6D pose estimation, PyTorch, Detectron2, MMSegmentation, dataset collection and annotation, model training and evaluation</dd>
+      <dt>Programming and tools</dt>
+      <dd>Python, C++, MATLAB, Linux, Docker, Git, LaTeX, SolidWorks</dd>
+      <dt>Engineering</dt>
+      <dd>Mechanical design, sensor integration, system modelling</dd>
+    </dl>
   </section>
 
   <section class="section" id="experience">
@@ -358,20 +245,152 @@
     </ol>
   </section>
 
-  <section class="section" id="skills">
-    <h2 class="section-title">Skills</h2>
-    <dl class="skills">
-      <dt>Simulation and learning</dt>
-      <dd>MuJoCo, Isaac Lab, Gymnasium, Stable-Baselines3, sim-to-real transfer</dd>
-      <dt>Robotics and control</dt>
-      <dd>Impedance and admittance control, fuzzy logic control, force/torque control, trajectory optimization, robot kinematics and dynamics, ROS/ROS 2, MoveIt</dd>
-      <dt>Computer vision and AI</dt>
-      <dd>Semantic segmentation, 6D pose estimation, PyTorch, Detectron2, MMSegmentation, dataset collection and annotation, model training and evaluation</dd>
-      <dt>Programming and tools</dt>
-      <dd>Python, C++, MATLAB, Linux, Docker, Git, LaTeX, SolidWorks</dd>
-      <dt>Engineering</dt>
-      <dd>Mechanical design, sensor integration, system modelling</dd>
-    </dl>
+  <section class="section" id="publications">
+    <h2 class="section-title">Publications</h2>
+    <div class="cards">
+
+      <article class="card card-featured">
+        <a class="card-media" href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">
+          <img src="facnet.jpg" width="1000" height="553" loading="lazy"
+               alt="Pipeline: an RGB image goes through FacNet to a segmentation map, PostSeg finds the 2D slot centre, and 3D position estimation combines it with depth and camera calibration to give the target's X, Y, Z position">
+        </a>
+        <h3 class="card-title">Facade semantic segmentation for curtain wall installation robotics: Markerless 3D position estimation</h3>
+        <p class="card-venue">
+          Hassen, Johns, Arashpour &amp; Abdi &middot; <em>Robotics and Autonomous Systems</em>, 2027
+        </p>
+        <p class="card-body">
+          A markerless perception pipeline that finds where the next curtain
+          wall module goes from a single RGB-D camera. FacNet, a
+          mask-classification network, segments the facade into glass, frame
+          and background; geometric post-processing infers the target slot
+          centre, which is back-projected to a 3D position. FacNet reaches
+          86.82% mIoU at 96 FPS with 10.1M parameters, and the localisation was
+          evaluated in MuJoCo on a 1:25-scale facade model.
+        </p>
+        <ul class="tags tags-sm">
+          <li>Semantic segmentation</li>
+          <li>3D position estimation</li>
+          <li>Construction robotics</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0921889026005361" target="_blank" rel="noopener">Read the paper</a>
+        </div>
+      </article>
+
+      <article class="card card-featured">
+        <a class="card-media" href="lanet.pdf">
+          <img src="lanet.jpg" width="574" height="204" loading="lazy"
+               alt="LANet architecture: input, stem, MBConv stages, an efficient transformer stage, two channel attention modules and a segmentation head">
+        </a>
+        <h3 class="card-title">Lightweight segmentation model for automated facade installation in high-rise buildings</h3>
+        <p class="card-venue">
+          Hassen, Arashpour &amp; Abdi &middot; <em>Advanced Engineering Informatics</em>, 2025
+        </p>
+        <p class="card-body">
+          LANet, a lightweight attention network that segments curtain wall
+          module frames so a robot can find installation locations. It reaches
+          84.26% mIoU with 1.92M parameters at 262 FPS on GPU and 19 FPS on
+          CPU, matching heavier baselines at about one-seventh the parameters.
+        </p>
+        <ul class="tags tags-sm">
+          <li>Semantic segmentation</li>
+          <li>Transformer</li>
+          <li>Construction robotics</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Read the paper</a>
+          <a href="lanet.pdf">PDF</a>
+        </div>
+      </article>
+
+      <article class="card card-featured">
+        <a class="card-media" href="6d-pose.pdf">
+          <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
+               alt="Two-stage pipeline: LANet segments the input image, then rule-based corner extraction and a PnP solver estimate the reference panel pose, which is propagated to the target slot">
+        </a>
+        <h3 class="card-title">Lightweight vision-based 6D pose estimation of curtain wall module installation slot</h3>
+        <p class="card-venue">
+          Hassen, Arashpour &amp; Abdi &middot; <em>Expert Systems with Applications</em>, 2026
+        </p>
+        <p class="card-body">
+          A markerless, monocular pipeline for locating where a curtain wall
+          module goes. LANet segments the scene, corners are extracted with a
+          rule-based algorithm, and a PnP solver estimates the pose of a
+          reference panel that is propagated to the target slot. A learned
+          SE(3) residual correction cuts PnP translation error about 6.7&times;
+          and rotation error about 14.3&times;.
+        </p>
+        <ul class="tags tags-sm">
+          <li>6D pose estimation</li>
+          <li>PnP</li>
+          <li>Construction robotics</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a>
+          <a href="6d-pose.pdf">PDF</a>
+        </div>
+      </article>
+
+      <article class="card card-featured">
+        <div class="card-media">
+          <video controls autoplay muted loop playsinline preload="auto" data-speed="2" src="rl-video.mp4"
+                 aria-label="Video of the reinforcement learning variable admittance control policy">
+            Your browser can't play this video. <a href="rl-video.mp4">Download it instead.</a>
+          </video>
+        </div>
+        <h3 class="card-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</h3>
+        <p class="card-venue">
+          Hassen, Arashpour &amp; Abdi &middot; Under review, <em>IEEE Transactions on Automation Science and Engineering</em>
+        </p>
+        <p class="card-body">
+          Contact-rich facade installation formulated as a variable admittance
+          control problem. A Soft Actor-Critic policy learns 6D Cartesian
+          stiffness gains online to regulate contact force, with passivity-inspired
+          energy constraints and force-limiting overrides for safety. It was
+          benchmarked against PPO, TD3 and DDPG in MuJoCo, and the selected SAC
+          policy reached 93.8% success and transferred zero-shot to a UR5 testbed.
+        </p>
+        <ul class="tags tags-sm">
+          <li>Reinforcement learning</li>
+          <li>Admittance control</li>
+          <li>Sim-to-real</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- <h3 class="subhead">Under review</h3>
+    <ul class="pub-list">
+      <li>
+        Hassen, A. Y., Johns, B., Arashpour, M., &amp; Abdi, E.
+        Facade semantic segmentation for curtain wall installation robotics: a
+        markerless 3D pose estimation.
+        <em>Robotics and Autonomous Systems</em>.
+      </li>
+      <li>
+        Hassen, A. Y., Arashpour, M., &amp; Abdi, E.
+        Reinforcement learning-based variable admittance control for robotic
+        curtain wall module installation.
+        <em>IEEE Transactions on Automation Science and Engineering</em>.
+      </li>
+    </ul> -->
+
+    <h3 class="subhead">Conference papers</h3>
+    <ul class="pub-list">
+      <li>
+        Biyogo, N. V., Shi, P., Saeed, A., Hassen, A. Y., &amp; Babansoro, M.
+        (2023). Study on attitude deviation of spacecraft subjected to random
+        disturbance torque based on covariance analysis.
+        <em>6th International Conference on Aeronautical, Aerospace and
+        Mechanical Engineering (AAME)</em>.
+      </li>
+      <li>
+        Hassen, A. Y., &amp; Gong, S. (2022). Adaptive-fuzzy-logic-based
+        controller for attitude control of solar sail spacecraft.
+        <em>28th International Symposium on Space Flight Dynamics (ISSFD)</em>,
+        Beijing, China.
+      </li>
+    </ul>
   </section>
 
 </main>
