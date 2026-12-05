@@ -464,10 +464,29 @@ code {
 }
 
 .timeline-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
   color: var(--text-muted);
   font-size: .875rem;
   font-variant-numeric: tabular-nums;
   padding-top: .15rem;
+}
+
+/* Organisation logo under the dates: wide wordmarks and round seals
+   both fit the same box without stretching */
+.timeline-logo {
+  display: block;
+  width: 100%;
+  max-width: 8rem;
+  height: 2.75rem;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 38rem) {
+  .timeline-meta { flex-direction: row; align-items: center; justify-content: space-between; }
+  .timeline-logo { width: 6rem; height: 2rem; object-position: right center; }
 }
 
 .timeline-role { margin: 0 0 .1rem; font-size: 1.05rem; }
