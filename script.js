@@ -96,6 +96,40 @@
     inView.forEach(function (video) { videoObserver.observe(video); });
   }
 
+  /* Light/dark switch -------------------------------------------- */
+
+  var root = document.documentElement;
+  var themeToggle = document.querySelector('.theme-toggle');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  var applyTheme = function (theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  };
+  var savedTheme = function () {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  };
+
+  applyTheme(root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light'));
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  // Until the visitor picks a theme, follow their system setting live.
+  var onSystemChange = function (e) {
+    if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+  };
+  if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+  else if (systemDark.addListener) systemDark.addListener(onSystemChange);
+
   /* Footer year --------------------------------------------------- */
 
   var year = document.getElementById('year');
