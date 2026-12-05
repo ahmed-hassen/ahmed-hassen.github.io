@@ -772,6 +772,15 @@ a.pub-title:hover { color: var(--accent); text-decoration: underline; }
 .hero-text  { grid-column: 1; grid-row: 1; }
 .hero-photo { grid-column: 2; grid-row: 1; }
 .hero .hero-links { justify-content: flex-start; margin-bottom: 0; }
+/* Header links: no underline, separated by slashes */
+.hero .hero-links { column-gap: .6rem; }
+.hero .hero-links a { text-decoration: none; }
+.hero .hero-links a:hover { text-decoration: underline; }
+.hero .hero-links li + li::before {
+  content: "/";
+  margin-right: .6rem;
+  color: var(--text-muted);
+}
 .hero-summary {
   grid-column: 1 / -1;
   max-width: 46rem;
