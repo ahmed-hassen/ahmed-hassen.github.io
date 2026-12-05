@@ -19,7 +19,7 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -29,6 +29,7 @@
   <nav class="nav" aria-label="Primary">
     <a class="nav-brand" href="#top">Ahmed Yimam Hassen</a>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -50,6 +51,7 @@
       <p class="hero-role">Machine Learning &amp; Robotics Engineer</p>
       <p class="hero-meta">Melbourne, Australia</p>
       <ul class="hero-links">
+        <li><a class="hero-cv" href="Ahmed_Hassen_CV.pdf" target="_blank" rel="noopener">Download CV</a></li>
         <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
         <li><a href="https://linkedin.com/in/ahassenshen" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://scholar.google.com/citations?user=5OYkOe0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>
@@ -65,6 +67,82 @@
       policies and real robot dynamics. ML engineer at Coaxial AI and Ph.D.
       candidate at Monash University.
     </p>
+  </section>
+
+  <section class="section" id="work">
+    <h2 class="section-title">Selected work</h2>
+    <div class="work-grid">
+
+      <article class="work-card">
+        <div class="work-media">
+          <video muted loop playsinline preload="none" data-play-in-view data-speed="2"
+                 poster="work/ur5-rl.jpg" src="rl-video.mp4"
+                 aria-label="A UR5 arm seating a glass curtain wall module under a learned admittance controller"></video>
+        </div>
+        <h3 class="work-title">Sim-to-real RL for contact-rich installation</h3>
+        <p class="work-body">
+          A Soft Actor-Critic policy tunes 6D stiffness online to seat a glass
+          module on a real UR5. Trained in MuJoCo, deployed with no fine-tuning.
+        </p>
+        <ul class="work-stats">
+          <li><strong>93.8%</strong> success in simulation</li>
+          <li><strong>Zero-shot</strong> transfer to the UR5</li>
+        </ul>
+      </article>
+
+      <article class="work-card">
+        <div class="work-media">
+          <video muted loop playsinline preload="none" data-play-in-view
+                 poster="work/facade-segmentation.jpg" src="work/facade-segmentation.mp4"
+                 aria-label="Segmentation of a real building facade: frames in orange, glass in blue"></video>
+        </div>
+        <h3 class="work-title">Facade segmentation on real footage</h3>
+        <p class="work-body">
+          Lightweight segmentation models pick out frames (orange) and glass
+          (blue) on real building facades, so a robot can find where the next
+          module goes.
+        </p>
+        <ul class="work-stats">
+          <li><strong>1.92M</strong> parameters (LANet)</li>
+          <li><strong>262 FPS</strong> on GPU, 19 on CPU</li>
+        </ul>
+      </article>
+
+      <article class="work-card">
+        <div class="work-media">
+          <video muted loop playsinline preload="none" data-play-in-view
+                 poster="work/sim-installation.jpg" src="work/sim-installation.mp4"
+                 aria-label="A simulated UR5 placing a module onto four different facade layouts in MuJoCo"></video>
+        </div>
+        <h3 class="work-title">Markerless 3D localisation for installation</h3>
+        <p class="work-body">
+          FacNet finds the target slot from a single RGB-D camera, evaluated in
+          MuJoCo across different facade layouts.
+        </p>
+        <ul class="work-stats">
+          <li><strong>86.82%</strong> mIoU</li>
+          <li><strong>96 FPS</strong> with 10.1M parameters</li>
+        </ul>
+      </article>
+
+      <article class="work-card">
+        <div class="work-media work-media-figure">
+          <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
+               alt="Two-stage pipeline: segmentation, then corner extraction and PnP to estimate the slot pose">
+        </div>
+        <h3 class="work-title">Markerless 6D pose estimation</h3>
+        <p class="work-body">
+          Segmentation, corner extraction and PnP from one camera, refined by a
+          learned SE(3) residual correction.
+        </p>
+        <ul class="work-stats">
+          <li><strong>6.7&times;</strong> lower translation error</li>
+          <li><strong>14.3&times;</strong> lower rotation error</li>
+        </ul>
+      </article>
+
+    </div>
+    <p class="work-more">Methods and full results are in <a href="#publications">Publications</a>.</p>
   </section>
 
   <section class="section" id="about">
@@ -228,7 +306,8 @@
 
       <article class="card card-featured">
         <div class="card-media">
-          <video controls autoplay muted loop playsinline preload="auto" data-speed="2" src="rl-video.mp4"
+          <video controls muted loop playsinline preload="none" data-play-in-view data-speed="2"
+                 poster="work/ur5-rl.jpg" src="rl-video.mp4"
                  aria-label="Video of the reinforcement learning variable admittance control policy">
             Your browser can't play this video. <a href="rl-video.mp4">Download it instead.</a>
           </video>
@@ -360,6 +439,6 @@
   <p>&copy; <span id="year">2026</span> Ahmed Yimam Hassen.</p>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

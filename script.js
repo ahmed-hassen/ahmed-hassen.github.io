@@ -70,12 +70,31 @@
     setSpeed();
     video.addEventListener('loadedmetadata', setSpeed);
 
-    // Visitors who ask for reduced motion get a paused video they can start.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.autoplay = false;
-      video.pause();
-    }
   });
+
+  /* Videos marked data-play-in-view load and play only while on screen,
+     so the page doesn't download them up front. Visitors who ask for
+     reduced motion get the poster and controls instead. ---------------- */
+
+  var inView = document.querySelectorAll('video[data-play-in-view]');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    inView.forEach(function (video) { video.controls = true; });
+  } else {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting) {
+          var playing = video.play();
+          if (playing && playing.catch) playing.catch(function () { video.controls = true; });
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    inView.forEach(function (video) { videoObserver.observe(video); });
+  }
 
   /* Footer year --------------------------------------------------- */
 
