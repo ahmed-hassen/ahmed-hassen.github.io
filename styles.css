@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
-   Tokens. Light theme only.
+   Tokens. Light theme, with a dark theme that follows the visitor's system setting.
    --------------------------------------------------------------- */
 
 :root {
@@ -18,6 +18,30 @@
   --gutter:  clamp(1.25rem, 5vw, 3rem);
 
   color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:          #131412;
+    --surface:     #1b1c1a;
+    --border:      #2f302d;
+    --text:        #ecebe7;
+    --text-muted:  #a8a59e;
+    --accent:      #74c29a;
+    --accent-soft: #1d3227;
+    --shadow:      0 1px 2px rgba(0, 0, 0, .35),
+                   0 8px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+  /* Black-ink logos turn white; colour logos stay as they are */
+  img[data-mono] { filter: invert(1); }
+  /* Round seals sit on a white disc so their dark blue stays readable */
+  .timeline-logo[data-seal] {
+    width: 2.75rem;
+    padding: 2px;
+    background: #fff;
+    border-radius: 50%;
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -447,15 +471,6 @@ code {
   font-weight: 500;
 }
 
-.hero .hero-links a.hero-cv {
-  padding: .3rem .85rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  text-decoration: none;
-}
-.hero .hero-links a.hero-cv:hover { background: var(--text); }
-.hero .hero-links { align-items: center; }
 
 /* Selected work */
 
@@ -565,6 +580,7 @@ code {
 @media (max-width: 38rem) {
   .timeline-meta { flex-direction: row; align-items: center; justify-content: space-between; }
   .timeline-logo { width: 6rem; height: 2rem; object-position: right center; }
+  .timeline-logo[data-seal] { width: 2rem; }
 }
 
 .timeline-role { margin: 0 0 .1rem; font-size: 1.05rem; }
@@ -638,6 +654,28 @@ code {
   font-size: .875rem;
 }
 .site-footer p { margin: 0; }
+.site-footer .footer-contact {
+  margin-bottom: .6rem;
+  color: var(--text);
+  font-size: .95rem;
+}
+.footer-contact a { margin-left: .9rem; font-weight: 500; }
+
+/* Journal papers: title on one line, authors and venue under it */
+.pub-journal li { margin-bottom: .85rem; }
+.pub-title { display: block; color: var(--text); font-weight: 600; }
+a.pub-title { text-decoration: none; }
+a.pub-title:hover { color: var(--accent); text-decoration: underline; }
+.pub-meta { display: block; }
+
+.work-links {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
 
 /* Name and role in the hero */
 .hero .hero-title {
