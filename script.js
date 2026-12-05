@@ -72,28 +72,36 @@
 
   });
 
-  /* Videos marked data-play-in-view load and play only while on screen,
-     so the page doesn't download them up front. Visitors who ask for
-     reduced motion get the poster and controls instead. ---------------- */
+  /* Videos marked data-play-in-view autoplay (muted, inline), which phones
+     allow; this pauses them while they're off screen and resumes them when
+     they come back. Visitors who ask for reduced motion get a paused video
+     with controls instead. ---------------------------------------------- */
 
   var inView = document.querySelectorAll('video[data-play-in-view]');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    inView.forEach(function (video) { video.controls = true; });
-  } else {
+  var tryPlay = function (video) {
+    video.muted = true;  // some mobile browsers check the property, not the attribute
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () { video.controls = true; });
+  };
+
+  if (reduceMotion) {
+    inView.forEach(function (video) {
+      video.autoplay = false;
+      video.pause();
+      video.controls = true;
+    });
+  } else if ('IntersectionObserver' in window) {
     var videoObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        var video = entry.target;
-        if (entry.isIntersecting) {
-          var playing = video.play();
-          if (playing && playing.catch) playing.catch(function () { video.controls = true; });
-        } else {
-          video.pause();
-        }
+        if (entry.isIntersecting) tryPlay(entry.target);
+        else entry.target.pause();
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.25 });
     inView.forEach(function (video) { videoObserver.observe(video); });
+  } else {
+    inView.forEach(tryPlay);
   }
 
   /* Light/dark switch -------------------------------------------- */
