@@ -35,11 +35,11 @@
 }
 /* Black-ink logos turn white; colour logos stay as they are */
 [data-theme="dark"] img[data-mono] { filter: invert(1); }
-/* Round seals sit on a white disc so their dark blue stays readable */
-[data-theme="dark"] .timeline-logo[data-seal] {
-  padding: 2px;
+/* Wide colour logos sit on a white tile in dark mode */
+[data-theme="dark"] .timeline-logo[data-chip] {
+  padding: 4px 6px;
   background: #fff;
-  border-radius: 50%;
+  border-radius: 6px;
 }
 
 /* ---------------------------------------------------------------
@@ -118,7 +118,7 @@ code {
 }
 .site-header.is-stuck { border-bottom-color: var(--border); }
 
-.timeline-logo[data-seal] { width: 2.75rem; }
+.timeline-logo[data-chip] { height: auto; }
 
 /* Light/dark switch: shows the moon in light mode and the sun in dark mode */
 .theme-toggle {
@@ -568,7 +568,7 @@ code {
   padding-top: .15rem;
 }
 
-/* Organisation logo under the dates: wide wordmarks and round seals
+/* Organisation logo under the dates: wide wordmarks and square marks
    both fit the same box without stretching */
 .timeline-logo {
   display: block;
@@ -581,7 +581,6 @@ code {
 @media (max-width: 38rem) {
   .timeline-meta { flex-direction: row; align-items: center; justify-content: space-between; }
   .timeline-logo { width: 6rem; height: 2rem; object-position: right center; }
-  .timeline-logo[data-seal] { width: 2rem; }
 }
 
 .timeline-role { margin: 0 0 .1rem; font-size: 1.05rem; }
