@@ -104,6 +104,114 @@
     inView.forEach(tryPlay);
   }
 
+  /* Before/after slider: the video holds the camera view (top half) and
+     the segmentation (bottom half). Each frame is drawn to the canvas with
+     the camera on the left of the handle and the model output on the right.
+     The range input does the dragging and keyboard control. ------------- */
+
+  document.querySelectorAll('[data-compare]').forEach(function (box) {
+    var video = box.querySelector('.compare-src');
+    var canvas = box.querySelector('.compare-canvas');
+    var range = box.querySelector('.compare-range');
+    var ctx = canvas && canvas.getContext && canvas.getContext('2d');
+    if (!video || !canvas || !range || !ctx) return;
+
+    var draw = function () {
+      if (video.readyState < 2) return;
+      var w = canvas.width, h = canvas.height;
+      var half = video.videoHeight / 2;
+      var vw = video.videoWidth;
+      var split = Math.round(w * range.value / 100);
+      // Segmentation across the whole frame, then the camera view on the left
+      ctx.drawImage(video, 0, half, vw, half, 0, 0, w, h);
+      if (split > 0) {
+        var sx = vw * split / w;
+        ctx.drawImage(video, 0, 0, sx, half, 0, 0, split, h);
+      }
+    };
+
+    var setPos = function () {
+      box.style.setProperty('--pos', range.value + '%');
+      draw();
+    };
+
+    range.addEventListener('input', function () {
+      box.classList.add('was-used');
+      setPos();
+    });
+
+    // Redraw on every new video frame (or animation frame as a fallback)
+    var loop = function () {
+      draw();
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(loop);
+      else requestAnimationFrame(loop);
+    };
+
+    var start = function () {
+      box.classList.add('is-ready');
+      setPos();
+      loop();
+    };
+    if (video.readyState >= 2) start();
+    else video.addEventListener('loadeddata', start, { once: true });
+    video.addEventListener('seeked', draw);
+  });
+
+  /* Proof numbers count up once when they come into view. The final
+     value stays in the page for screen readers; only the visible digits
+     animate. Skipped for reduced motion. ------------------------------- */
+
+  var counters = document.querySelectorAll('.stat-num[data-count]');
+  var reduceMotionCount = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (counters.length && !reduceMotionCount && 'IntersectionObserver' in window) {
+    var formatNumber = function (value, decimals) {
+      return value.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    };
+
+    var runCounter = function (el) {
+      var target = parseFloat(el.dataset.count);
+      var decimals = parseInt(el.dataset.decimals || '0', 10);
+      var suffix = el.dataset.suffix || '';
+      var finalText = el.textContent;
+      var start = null;
+      var duration = 1400;
+
+      // Screen readers get the final value; the animated digits are hidden.
+      var visible = document.createElement('span');
+      visible.setAttribute('aria-hidden', 'true');
+      var spoken = document.createElement('span');
+      spoken.className = 'sr-only';
+      spoken.textContent = finalText;
+      el.textContent = '';
+      el.appendChild(visible);
+      el.appendChild(spoken);
+
+      var step = function (now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        visible.textContent = t < 1 ? formatNumber(target * eased, decimals) + suffix : finalText;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      // Safety net: if animation frames are paused, still land on the real value.
+      setTimeout(function () { visible.textContent = finalText; }, duration + 200);
+    };
+
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        counterObserver.unobserve(entry.target);
+        runCounter(entry.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { counterObserver.observe(el); });
+  }
+
   /* Light/dark switch -------------------------------------------- */
 
   var root = document.documentElement;

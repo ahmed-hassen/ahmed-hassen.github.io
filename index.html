@@ -79,7 +79,7 @@
     document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 
@@ -94,6 +94,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
       <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -109,19 +110,21 @@
 
   <section class="hero" id="top">
     <!-- <p class="hero-eyebrow">Hi, I'm</p> -->
-    <div class="hero-text">
-      <h1 class="hero-title">Ahmed Yimam Hassen</h1>
-      <p class="hero-role">Machine Learning &amp; Robotics Engineer</p>
-      <p class="hero-meta">Melbourne, Australia</p>
-      <ul class="hero-links">
-        <li><a href="Ahmed_Hassen_CV.pdf" target="_blank" rel="noopener">CV</a></li>
-        <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/ahassenshen/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://scholar.google.com/citations?user=5OYkOe0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>
-      </ul>
+    <div class="hero-head">
+      <div class="hero-text">
+        <h1 class="hero-title">Ahmed Yimam Hassen</h1>
+        <p class="hero-role">Machine Learning &amp; Robotics Engineer</p>
+        <p class="hero-meta">Melbourne, Australia</p>
+        <ul class="hero-links">
+          <li><a href="Ahmed_Hassen_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+          <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ahassenshen/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=5OYkOe0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>
+        </ul>
+      </div>
+      <img class="hero-photo" src="profile.jpg" width="160" height="160"
+           alt="Portrait of Ahmed Yimam Hassen">
     </div>
-    <img class="hero-photo" src="profile.jpg" width="160" height="160"
-         alt="Portrait of Ahmed Yimam Hassen">
     <div class="hero-summary">
       <p class="hero-tagline">
         I take robot learning from data to real hardware: data pipelines,
@@ -140,82 +143,121 @@
         and mentor engineering students.
       </p>
     </div>
+    <ul class="hero-stats" aria-label="Highlights">
+      <li>
+        <span class="stat-num" data-count="93.8" data-decimals="1" data-suffix="%">93.8%</span>
+        <span class="stat-label">RL success in simulation, transferred zero-shot to a real UR5</span>
+      </li>
+      <li>
+        <span class="stat-num">&lt;100&nbsp;ms</span>
+        <span class="stat-label">segmentation and 6D pose, end to end</span>
+      </li>
+      <li>
+        <span class="stat-num" data-count="9191">9,191</span>
+        <span class="stat-label">image sim/real dataset built from scratch</span>
+      </li>
+      <li>
+        <span class="stat-num" data-count="3">3</span>
+        <span class="stat-label">journal papers, with a fourth under review</span>
+      </li>
+    </ul>
   </section>
 
   <section class="section" id="work">
     <h2 class="section-title">Selected work</h2>
     <div class="work-grid">
 
-      <article class="work-card">
+      <article class="work-card work-featured">
         <div class="work-media">
+          <span class="work-badge">Real robot</span>
           <video autoplay muted loop playsinline preload="auto" data-play-in-view data-speed="2"
                  poster="work/ur5-rl.jpg" src="rl-video.mp4"
                  aria-label="A UR5 arm seating a glass curtain wall module under a learned admittance controller"></video>
         </div>
-        <h3 class="work-title">Sim-to-real RL for contact-rich installation</h3>
-        <p class="work-body">
-          A Soft Actor-Critic policy tunes 6D stiffness online to seat a glass
-          module on a real UR5. Trained in MuJoCo, deployed with no fine-tuning.
-        </p>
-        <ul class="work-stats">
-          <li><strong>93.8%</strong> success in simulation</li>
-          <li><strong>Zero-shot</strong> transfer to the UR5</li>
-        </ul>
-        <p class="work-links">Paper under review at IEEE T-ASE</p>
-      </article>
-
-      <article class="work-card">
-        <div class="work-media">
-          <video autoplay muted loop playsinline preload="auto" data-play-in-view
-                 poster="work/facade-segmentation.jpg" src="work/facade-segmentation.mp4"
-                 aria-label="Segmentation of a real building facade: frames in orange, glass in blue"></video>
+        <div class="work-text">
+          <h3 class="work-title">Sim-to-real RL for contact-rich installation</h3>
+          <p class="work-body">
+            A Soft Actor-Critic policy tunes 6D stiffness online to seat a glass
+            module on a real UR5. Trained in MuJoCo, deployed with no fine-tuning.
+          </p>
+          <ul class="work-stats">
+            <li><strong>93.8%</strong> success in simulation</li>
+            <li><strong>Zero-shot</strong> transfer to the UR5</li>
+          </ul>
+          <p class="work-links">Paper under review at IEEE T-ASE</p>
         </div>
-        <h3 class="work-title">Facade segmentation on real footage</h3>
-        <p class="work-body">
-          Lightweight segmentation models pick out frames (orange) and glass
-          (blue) on real building facades, so a robot can find where the next
-          module goes.
-        </p>
-        <ul class="work-stats">
-          <li><strong>1.92M</strong> parameters (LANet)</li>
-          <li><strong>262 FPS</strong> on GPU, 19 on CPU</li>
-        </ul>
-        <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Read the paper</a> <a href="lanet.pdf">PDF</a></p>
+      </article>
+
+      <article class="work-card">
+        <div class="work-media compare" data-compare>
+          <span class="work-badge">Real footage</span>
+          <!-- One video holds both views stacked: camera on top, model output below.
+               The script draws them side by side on the canvas, split at the handle. -->
+          <video class="compare-src" autoplay muted loop playsinline preload="auto" data-play-in-view
+                 poster="work/facade-compare.jpg" src="work/facade-compare.mp4"
+                 aria-label="Segmentation of a real building facade: frames in orange, glass in blue"></video>
+          <canvas class="compare-canvas" width="640" height="480" aria-hidden="true"></canvas>
+          <span class="compare-label compare-label-left" aria-hidden="true">Camera</span>
+          <span class="compare-label compare-label-right" aria-hidden="true">Model output</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50"
+                 aria-label="Compare the camera image with the segmentation. Lower values show more segmentation, higher values more camera image.">
+          <span class="compare-handle" aria-hidden="true"></span>
+          <span class="compare-hint" aria-hidden="true">Drag to compare</span>
+        </div>
+        <div class="work-text">
+          <h3 class="work-title">Facade segmentation on real footage</h3>
+          <p class="work-body">
+            Lightweight segmentation models pick out frames (orange) and glass
+            (blue) on real building facades, so a robot can find where the next
+            module goes. Drag across the video to compare.
+          </p>
+          <ul class="work-stats">
+            <li><strong>1.92M</strong> parameters (LANet)</li>
+            <li><strong>262 FPS</strong> on GPU, 19 on CPU</li>
+          </ul>
+          <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Read the paper</a> <a href="lanet.pdf">PDF</a></p>
+        </div>
       </article>
 
       <article class="work-card">
         <div class="work-media">
+          <span class="work-badge">Simulation</span>
           <video autoplay muted loop playsinline preload="auto" data-play-in-view
                  poster="work/sim-installation.jpg" src="work/sim-installation.mp4"
                  aria-label="A simulated UR5 placing a module onto four different facade layouts in MuJoCo"></video>
         </div>
-        <h3 class="work-title">Markerless 3D localisation for installation</h3>
-        <p class="work-body">
-          FacNet finds the target slot from a single RGB-D camera, evaluated in
-          MuJoCo across different facade layouts.
-        </p>
-        <ul class="work-stats">
-          <li><strong>86.82%</strong> mIoU</li>
-          <li><strong>96 FPS</strong> with 10.1M parameters</li>
-        </ul>
-        <p class="work-links"><a href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">Read the paper</a> <a href="facnet.pdf">PDF</a></p>
+        <div class="work-text">
+          <h3 class="work-title">Markerless 3D localisation for installation</h3>
+          <p class="work-body">
+            FacNet finds the target slot from a single RGB-D camera, evaluated in
+            MuJoCo across different facade layouts.
+          </p>
+          <ul class="work-stats">
+            <li><strong>86.82%</strong> mIoU</li>
+            <li><strong>96 FPS</strong> with 10.1M parameters</li>
+          </ul>
+          <p class="work-links"><a href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">Read the paper</a> <a href="facnet.pdf">PDF</a></p>
+        </div>
       </article>
 
       <article class="work-card">
         <div class="work-media work-media-figure">
+          <span class="work-badge">Pipeline</span>
           <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
                alt="Two-stage pipeline: segmentation, then corner extraction and PnP to estimate the slot pose">
         </div>
-        <h3 class="work-title">Markerless 6D pose estimation</h3>
-        <p class="work-body">
-          Segmentation, corner extraction and PnP from one camera, refined by a
-          learned SE(3) residual correction.
-        </p>
-        <ul class="work-stats">
-          <li><strong>6.7&times;</strong> lower translation error</li>
-          <li><strong>14.3&times;</strong> lower rotation error</li>
-        </ul>
-        <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a> <a href="6d-pose.pdf">PDF</a></p>
+        <div class="work-text">
+          <h3 class="work-title">Markerless 6D pose estimation</h3>
+          <p class="work-body">
+            Segmentation, corner extraction and PnP from one camera, refined by a
+            learned SE(3) residual correction.
+          </p>
+          <ul class="work-stats">
+            <li><strong>6.7&times;</strong> lower translation error</li>
+            <li><strong>14.3&times;</strong> lower rotation error</li>
+          </ul>
+          <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a> <a href="6d-pose.pdf">PDF</a></p>
+        </div>
       </article>
 
     </div>
@@ -225,10 +267,10 @@
     <h2 class="section-title">Experience</h2>
     <ol class="timeline">
 
-      <li class="timeline-item">
+      <li class="timeline-item is-current">
         <div class="timeline-meta">
           <span>Nov 2026 &ndash; Present</span>
-          <img class="timeline-logo" src="logos/coaxial.png" data-mono alt="Coaxial AI logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://coaxial-ai.com/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/coaxial.png" data-mono alt="Coaxial AI website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">ML Engineer, Robotics</h3>
@@ -241,10 +283,10 @@
         </div>
       </li>
 
-      <li class="timeline-item">
+      <li class="timeline-item is-current">
         <div class="timeline-meta">
           <span>2024 &ndash; 2027</span>
-          <img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Ph.D. Researcher, Machine Learning for Robotics</h3>
@@ -261,10 +303,10 @@
         </div>
       </li>
 
-      <li class="timeline-item">
+      <li class="timeline-item is-current">
         <div class="timeline-meta">
           <span>Jul 2024 &ndash; Present</span>
-          <img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Assistant Lecturer &amp; Teaching Associate (part-time)</h3>
@@ -280,7 +322,7 @@
       <li class="timeline-item">
         <div class="timeline-meta">
           <span>2021 &ndash; 2023</span>
-          <img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Graduate Researcher</h3>
@@ -298,30 +340,93 @@
 
   <section class="section" id="skills">
     <h2 class="section-title">Skills</h2>
-    <dl class="skills">
-      <dt>ML workflow</dt>
-      <dd>Automated data pipelines, dataset curation and quality gates, benchmarking and model selection, training and fine-tuning, latency profiling, quantisation/pruning, synthetic data</dd>
-      <dt>ML and computer vision</dt>
-      <dd>PyTorch, OpenCV, CNNs, Vision Transformers, YOLO, VLMs, VLA models, Diffusion Policy, ACT</dd>
-      <dt>RL and simulation</dt>
-      <dd>MuJoCo, Isaac Sim/Isaac Lab, Gymnasium, Stable-Baselines3, SAC/PPO/TD3/DDPG, sim-to-real transfer</dd>
-      <dt>Robotics and control</dt>
-      <dd>ROS/ROS 2, MoveIt, impedance and admittance control, force/torque control, PID, teleoperation</dd>
-      <dt>Hardware</dt>
-      <dd>UR5, Anvil OpenArm v2, 6-axis F/T sensors, vacuum grippers, RGB cameras, real-time control loops</dd>
-      <dt>Engineering and tools</dt>
-      <dd>Python, C++, Linux, Docker, Git, AWS (S3), Hugging Face, cloud GPU training, MATLAB, SolidWorks, LaTeX</dd>
-    </dl>
+    <div class="skills">
+      <div class="skill-group">
+        <h3 class="skill-title">ML workflow</h3>
+        <ul class="chips">
+          <li>Automated data pipelines</li>
+          <li>dataset curation and quality gates</li>
+          <li>benchmarking and model selection</li>
+          <li>training and fine-tuning</li>
+          <li>latency profiling</li>
+          <li>quantisation/pruning</li>
+          <li>synthetic data</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-title">ML and computer vision</h3>
+        <ul class="chips">
+          <li>PyTorch</li>
+          <li>OpenCV</li>
+          <li>CNNs</li>
+          <li>Vision Transformers</li>
+          <li>YOLO</li>
+          <li>VLMs</li>
+          <li>VLA models</li>
+          <li>Diffusion Policy</li>
+          <li>ACT</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-title">RL and simulation</h3>
+        <ul class="chips">
+          <li>MuJoCo</li>
+          <li>Isaac Sim/Isaac Lab</li>
+          <li>Gymnasium</li>
+          <li>Stable-Baselines3</li>
+          <li>SAC/PPO/TD3/DDPG</li>
+          <li>sim-to-real transfer</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-title">Robotics and control</h3>
+        <ul class="chips">
+          <li>ROS/ROS 2</li>
+          <li>MoveIt</li>
+          <li>impedance and admittance control</li>
+          <li>force/torque control</li>
+          <li>PID</li>
+          <li>teleoperation</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-title">Hardware</h3>
+        <ul class="chips">
+          <li>UR5</li>
+          <li>Anvil OpenArm v2</li>
+          <li>6-axis F/T sensors</li>
+          <li>vacuum grippers</li>
+          <li>RGB cameras</li>
+          <li>real-time control loops</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-title">Engineering and tools</h3>
+        <ul class="chips">
+          <li>Python</li>
+          <li>C++</li>
+          <li>Linux</li>
+          <li>Docker</li>
+          <li>Git</li>
+          <li>AWS (S3)</li>
+          <li>Hugging Face</li>
+          <li>cloud GPU training</li>
+          <li>MATLAB</li>
+          <li>SolidWorks</li>
+          <li>LaTeX</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="education">
     <h2 class="section-title">Education</h2>
     <ol class="timeline">
 
-      <li class="timeline-item">
+      <li class="timeline-item is-current">
         <div class="timeline-meta">
           <span>2024 &ndash; 2027</span>
-          <img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Ph.D., Mechanical Engineering</h3>
@@ -332,7 +437,7 @@
       <li class="timeline-item">
         <div class="timeline-meta">
           <span>2021 &ndash; 2023</span>
-          <img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Master of Engineering, Aerospace Science and Technology</h3>
@@ -343,7 +448,7 @@
       <li class="timeline-item">
         <div class="timeline-meta">
           <span>2017 &ndash; 2021</span>
-          <img class="timeline-logo" src="logos/uestc.png" data-chip alt="UESTC logo" loading="lazy">
+          <a class="timeline-logo-link" href="https://en.uestc.edu.cn/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/uestc.png" data-chip alt="UESTC website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Bachelor of Engineering, Mechanical Design, Manufacturing and Automation</h3>
@@ -360,18 +465,22 @@
     <ul class="pub-list pub-journal">
       <li>
         <a class="pub-title" href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">Facade semantic segmentation for curtain wall installation robotics: Markerless 3D position estimation</a>
+        <span class="pub-question">Where exactly does the next panel go? Finding the target slot in 3D from one RGB-D camera, without markers.</span>
         <span class="pub-meta">Hassen, A. Y., Johns, B., Arashpour, M., &amp; Abdi, E. &middot; <em>Robotics and Autonomous Systems</em>, 2027 &middot; <a href="facnet.pdf">PDF</a></span>
       </li>
       <li>
         <a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Lightweight vision-based 6D pose estimation of curtain wall module installation slot</a>
+        <span class="pub-question">Can one ordinary camera give a robot the full position and orientation of an installation slot?</span>
         <span class="pub-meta">Hassen, A. Y., Arashpour, M., &amp; Abdi, E. &middot; <em>Expert Systems with Applications</em>, 2026 &middot; <a href="6d-pose.pdf">PDF</a></span>
       </li>
       <li>
         <a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Lightweight segmentation model for automated facade installation in high-rise buildings</a>
+        <span class="pub-question">Can a model small enough for on-site hardware still segment a facade as well as much larger networks?</span>
         <span class="pub-meta">Hassen, A. Y., Arashpour, M., &amp; Abdi, E. &middot; <em>Advanced Engineering Informatics</em>, 2025 &middot; <a href="lanet.pdf">PDF</a></span>
       </li>
       <li>
         <span class="pub-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</span>
+        <span class="pub-question">How can a robot press a glass panel into place firmly enough to seat it, without damaging it?</span>
         <span class="pub-meta">Hassen, A. Y., Arashpour, M., &amp; Abdi, E. &middot; <em>IEEE Transactions on Automation Science and Engineering</em>, under review</span>
       </li>
     </ul>
@@ -394,18 +503,22 @@
     </ul>
   </section>
 
+  <section class="section contact" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="contact-headline">Building robots that have to work in the real world?</p>
+    <p class="contact-lead">I'm happy to talk about robot learning, perception and sim-to-real deployment.</p>
+    <ul class="contact-actions">
+      <li><a class="btn btn-primary" href="mailto:ahmed.hassen@outlook.com.au">Email me</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/ahassenshen/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <p class="footer-contact">
-    Working on robot learning, perception or sim-to-real? I'm happy to talk.
-    <a href="mailto:ahmed.hassen@outlook.com.au">Email</a>
-    <a href="https://www.linkedin.com/in/ahassenshen/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="Ahmed_Hassen_CV.pdf" target="_blank" rel="noopener">CV</a>
-  </p>
   <p>&copy; <span id="year">2026</span> Ahmed Yimam Hassen.</p>
 </footer>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>
