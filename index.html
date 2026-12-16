@@ -90,8 +90,8 @@
     <a class="nav-brand" href="#top">Ahmed Yimam Hassen</a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#work">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -259,81 +259,6 @@
     </div>
   </section>
 
-  <section class="section" id="experience">
-    <h2 class="section-title">Experience</h2>
-    <ol class="timeline">
-
-      <li class="timeline-item is-current">
-        <div class="timeline-meta">
-          <span>Nov 2026 &ndash; Present</span>
-          <a class="timeline-logo-link" href="https://coaxial-ai.com/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/coaxial.png" data-mono alt="Coaxial AI website" loading="lazy"></a>
-        </div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">ML Engineer, Robotics</h3>
-          <p class="timeline-org">Coaxial AI &mdash; AI-enabled robots for data centre construction</p>
-          <ul class="timeline-list">
-            <li>Built the manipulation stack from simulation to real hardware: MuJoCo model and controllers, validated in sim and deployed on the Anvil OpenArm v2.</li>
-            <li>Developed the end-to-end VLA pipeline with a senior ML engineer, from teleoperation data collection to cloud GPU training and on-robot inference.</li>
-            <li>Showed in simulation that classical control couldn't handle contact-rich insertion, saving about three weeks of hardware effort and moving the team to a hybrid classical&ndash;learning approach.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="timeline-item is-current">
-        <div class="timeline-meta">
-          <span>2024 &ndash; 2027</span>
-          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
-        </div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">Ph.D. Researcher, Machine Learning for Robotics</h3>
-          <p class="timeline-org">Monash University, Australia</p>
-          <ul class="timeline-list">
-            <li>Owned the ML data strategy end to end: created custom real-world and simulated datasets from scratch, with automated pipelines and quality gates producing a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
-            <li>Architected and trained two segmentation models for deployment on robot hardware: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU, 19 FPS on CPU, about one-seventh the size of comparable baselines) and FacNet (86.82% mIoU at 96 FPS).</li>
-            <li>Made 6D pose estimation reliable by pairing classical PnP with a learned SE(3) residual-correction model, cutting translation error about 6.7&times; and rotation error about 14.3&times; without fiducial markers.</li>
-            <li>Set the latency and accuracy targets for the vision stack and ran the model selection against them (DINOv3 ViTs, YOLO, PIDNet), shipping segmentation + 6D pose under 100 ms end-to-end.</li>
-            <li>Framed contact-rich installation as a learning problem and ran the RL study (SAC, PPO, TD3, DDPG in MuJoCo); chose SAC for variable admittance control, learning 6D Cartesian stiffness gains online at 93.8% success.</li>
-            <li>Drove sim-to-real transfer: deployed the policy zero-shot on a physical UR5 through a containerised (Docker) ROS 2 control interface, with passivity-based energy limits and force-limiting overrides for safe contact.</li>
-            <li>Integrated the full perception-to-control system, from camera calibration and RGB-D back-projection to 3D and 6D robot targets, and published the work as three journal papers, with a fourth under review at IEEE T-ASE (see <a href="#publications">publications</a>).</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="timeline-item is-current">
-        <div class="timeline-meta">
-          <span>Jul 2024 &ndash; Present</span>
-          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
-        </div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">Assistant Lecturer &amp; Teaching Associate (part-time)</h3>
-          <p class="timeline-org">Monash University, Australia</p>
-          <p class="timeline-desc">
-            Teach undergraduate units in modelling and control, dynamical
-            systems, feedback control and mechanics; mentor final-year
-            capstone students and co-supervise an incoming Ph.D. researcher.
-          </p>
-        </div>
-      </li>
-
-      <li class="timeline-item">
-        <div class="timeline-meta">
-          <span>2021 &ndash; 2023</span>
-          <a class="timeline-logo-link" href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University website" loading="lazy"></a>
-        </div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">Graduate Researcher</h3>
-          <p class="timeline-org">Beihang University, China</p>
-          <p class="timeline-desc">
-            Master's research on attitude control of solar sail spacecraft using
-            control vanes, including adaptive fuzzy logic controllers that
-            counter random disturbances, simulated in MATLAB.
-          </p>
-        </div>
-      </li>
-
-    </ol>
-  </section>
-
   <section class="section" id="skills">
     <h2 class="section-title">Skills</h2>
     <div class="skills">
@@ -413,6 +338,81 @@
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="section-title">Experience</h2>
+    <ol class="timeline">
+
+      <li class="timeline-item is-current">
+        <div class="timeline-meta">
+          <span>Nov 2026 &ndash; Present</span>
+          <a class="timeline-logo-link" href="https://coaxial-ai.com/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/coaxial.png" data-mono alt="Coaxial AI website" loading="lazy"></a>
+        </div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">ML Engineer, Robotics</h3>
+          <p class="timeline-org">Coaxial AI &mdash; AI-enabled robots for data centre construction</p>
+          <ul class="timeline-list">
+            <li>Built the manipulation stack from simulation to real hardware: MuJoCo model and controllers, validated in sim and deployed on the Anvil OpenArm v2.</li>
+            <li>Developed the end-to-end VLA pipeline with a senior ML engineer, from teleoperation data collection to cloud GPU training and on-robot inference.</li>
+            <li>Showed in simulation that classical control couldn't handle contact-rich insertion, saving about three weeks of hardware effort and moving the team to a hybrid classical&ndash;learning approach.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="timeline-item is-current">
+        <div class="timeline-meta">
+          <span>2024 &ndash; 2027</span>
+          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
+        </div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">Ph.D. Researcher, Machine Learning for Robotics</h3>
+          <p class="timeline-org">Monash University, Australia</p>
+          <ul class="timeline-list">
+            <li>Owned the ML data strategy end to end: created custom real-world and simulated datasets from scratch, with automated pipelines and quality gates producing a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
+            <li>Architected and trained two segmentation models for deployment on robot hardware: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU, 19 FPS on CPU, about one-seventh the size of comparable baselines) and FacNet (86.82% mIoU at 96 FPS).</li>
+            <li>Made 6D pose estimation reliable by pairing classical PnP with a learned SE(3) residual-correction model, cutting translation error about 6.7&times; and rotation error about 14.3&times; without fiducial markers.</li>
+            <li>Set the latency and accuracy targets for the vision stack and ran the model selection against them (DINOv3 ViTs, YOLO, PIDNet), shipping segmentation + 6D pose under 100 ms end-to-end.</li>
+            <li>Framed contact-rich installation as a learning problem and ran the RL study (SAC, PPO, TD3, DDPG in MuJoCo); chose SAC for variable admittance control, learning 6D Cartesian stiffness gains online at 93.8% success.</li>
+            <li>Drove sim-to-real transfer: deployed the policy zero-shot on a physical UR5 through a containerised (Docker) ROS 2 control interface, with passivity-based energy limits and force-limiting overrides for safe contact.</li>
+            <li>Integrated the full perception-to-control system, from camera calibration and RGB-D back-projection to 3D and 6D robot targets, and published the work as three journal papers, with a fourth under review at IEEE T-ASE (see <a href="#publications">publications</a>).</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="timeline-item is-current">
+        <div class="timeline-meta">
+          <span>Jul 2024 &ndash; Present</span>
+          <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
+        </div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">Assistant Lecturer &amp; Teaching Associate (part-time)</h3>
+          <p class="timeline-org">Monash University, Australia</p>
+          <p class="timeline-desc">
+            Teach undergraduate units in modelling and control, dynamical
+            systems, feedback control and mechanics; mentor final-year
+            capstone students and co-supervise an incoming Ph.D. researcher.
+          </p>
+        </div>
+      </li>
+
+      <li class="timeline-item">
+        <div class="timeline-meta">
+          <span>2021 &ndash; 2023</span>
+          <a class="timeline-logo-link" href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/beihang.png" data-chip alt="Beihang University website" loading="lazy"></a>
+        </div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">Graduate Researcher</h3>
+          <p class="timeline-org">Beihang University, China</p>
+          <p class="timeline-desc">
+            Master's research on attitude control of solar sail spacecraft using
+            control vanes, including adaptive fuzzy logic controllers that
+            counter random disturbances, simulated in MATLAB.
+          </p>
+        </div>
+      </li>
+
+    </ol>
   </section>
 
   <section class="section" id="education">
