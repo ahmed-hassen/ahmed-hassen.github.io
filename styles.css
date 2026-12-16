@@ -757,13 +757,7 @@ html { scroll-padding-top: 4.5rem; }
   margin-inline: auto;
   text-align: center;
 }
-.hero .hero-tagline { margin: 0 0 .85rem; color: var(--text); }
-.hero-about {
-  margin: 0;
-  text-align: left;
-  color: var(--text-muted);
-  font-size: 1rem;
-}
+.hero .hero-tagline { margin: 0; color: var(--text); }
 
 /* Phones: no room beside the name, so the photo sits above it */
 @media (max-width: 40rem) {
@@ -795,15 +789,16 @@ html { scroll-padding-top: 4.5rem; }
 .hero::before {
   content: "";
   position: absolute;
-  inset: -2rem -4rem 0;
+  inset: -5rem -12rem 0;
   z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(40rem 22rem at 30% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
     radial-gradient(28rem 18rem at 85% 30%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
     radial-gradient(circle, color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-          mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  /* Fade out on every side so the backdrop has no visible edges */
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 35%, transparent 100%);
   animation: hero-drift 22s ease-in-out infinite alternate;
 }
 @keyframes hero-drift {
@@ -1175,3 +1170,7 @@ main { counter-reset: section; }
 @media (prefers-reduced-motion: reduce) {
   .timeline-logo-link:hover { transform: none; }
 }
+
+/* Decorative backdrops never make the page scroll sideways
+   (clip, unlike hidden, keeps the sticky top bar working) */
+html, body { overflow-x: clip; }
