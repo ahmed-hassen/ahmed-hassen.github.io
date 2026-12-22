@@ -224,7 +224,7 @@
         theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
   };
-  applyTheme(root.getAttribute('data-theme') || 'dark');
+  applyTheme(root.getAttribute('data-theme') || 'light');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {

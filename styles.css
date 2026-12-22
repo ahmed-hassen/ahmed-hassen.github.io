@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
-   Tokens. Light and dark themes; the head script sets data-theme to dark
-   unless the visitor has picked light with the switch.
+   Tokens. Light and dark themes; the head script sets data-theme to light
+   unless the visitor has picked dark with the switch.
    --------------------------------------------------------------- */
 
 :root {

@@ -76,14 +76,14 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong one.
-  // Dark by default; a choice made with the switch is remembered.
+  // Light by default; a choice made with the switch is remembered.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
 
@@ -487,6 +487,6 @@
   <p>&copy; <span id="year">2026</span> Ahmed Yimam Hassen.</p>
 </footer>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
