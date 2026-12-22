@@ -69,7 +69,11 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
-h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; }
+h1, h2, h3 {
+  font-family: Roboto, ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -267,6 +271,7 @@ code {
   margin: 0 0 .75rem;
   font-size: clamp(2.5rem, 9vw, 4.25rem);
   font-weight: 700;
+  letter-spacing: -.005em;
 }
 
 .hero-links {
@@ -322,12 +327,11 @@ code {
 }
 
 .section-title {
-  margin: 0 0 1rem;
-  font-size: .8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--text-muted);
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--text);
 }
 
 /* About */
@@ -755,9 +759,10 @@ html { scroll-padding-top: 4.5rem; }
   grid-column: 1 / -1;
   max-width: 46rem;
   margin-inline: auto;
-  text-align: center;
+  text-align: left;
 }
-.hero .hero-tagline { margin: 0; color: var(--text); }
+.hero .hero-tagline { margin: 0; color: var(--text); font-size: 1.05rem; line-height: 1.7; }
+.hero .hero-tagline + .hero-tagline { margin-top: .75rem; }
 
 /* Phones: no room beside the name, so the photo sits above it */
 @media (max-width: 40rem) {
@@ -859,21 +864,6 @@ html { scroll-padding-top: 4.5rem; }
   .hero-stats .stat-num { flex: none; min-width: 6.5rem; }
 }
 
-/* Numbered section headings: 01 / Selected work */
-main { counter-reset: section; }
-.section .section-title { display: flex; align-items: center; gap: .6rem; }
-.section .section-title::before {
-  counter-increment: section;
-  content: counter(section, decimal-leading-zero);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.section .section-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, var(--border), transparent);
-}
 .section { border-top: 0; padding-block: 2.5rem; }
 
 /* Bento work grid: featured real-robot tile on top, three below */
