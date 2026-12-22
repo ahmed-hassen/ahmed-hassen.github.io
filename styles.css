@@ -811,17 +811,18 @@ html { scroll-padding-top: 4.5rem; }
   to   { background-position: 3rem 1.5rem, -2rem 1rem, 11px 11px; }
 }
 
-/* Name block and photo share one centred row; the summary and proof
-   numbers sit under it at full width */
+/* Photo then name block, left-aligned with the sections below; the
+   summary and proof numbers sit under it */
 .hero { display: block; }
+.hero-head > .hero-photo { order: -1; }
 .hero-head {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 2.5rem;
   text-align: left;
 }
-.hero-summary { margin-top: 1.5rem; }
+.hero-summary { margin-top: 1.5rem; margin-inline: 0; max-width: 50rem; }
 @media (max-width: 40rem) {
   .hero-head { flex-direction: column-reverse; gap: 1.25rem; text-align: center; }
 }
