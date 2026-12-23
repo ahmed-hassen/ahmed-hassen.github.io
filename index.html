@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ahmed Yimam Hassen — Machine Learning Engineer | Physical AI | Robotics</title>
-<meta name="description" content="Machine learning and robotics engineer at Coaxial AI and Ph.D. candidate at Monash University, taking robot learning from data to real hardware: perception, reinforcement and imitation learning, and sim-to-real deployment for contact-rich manipulation.">
+<title>Ahmed Yimam Hassen — ML &amp; Robotics Engineer | Robot Perception &amp; Learning</title>
+<meta name="description" content="Robotics engineer focused on robot perception and learning: segmentation, markerless 6D pose, reinforcement learning and sim-to-real deployment on real arms. ML engineer at Coaxial AI and Ph.D. candidate at Monash University.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
 
 <link rel="canonical" href="https://ahmed-hassen.github.io/">
 
-<meta property="og:title" content="Ahmed Yimam Hassen — Machine Learning Engineer | Physical AI | Robotics">
-<meta property="og:description" content="Robot learning from data to real hardware: perception, reinforcement learning and sim-to-real deployment. ML engineer at Coaxial AI and Ph.D. candidate at Monash University.">
+<meta property="og:title" content="Ahmed Yimam Hassen — ML &amp; Robotics Engineer | Robot Perception &amp; Learning">
+<meta property="og:description" content="Robot perception and learning, from RGB-D cameras to deployment on real arms. ML engineer at Coaxial AI and Ph.D. candidate at Monash University.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ahmed-hassen.github.io/">
 <meta property="og:site_name" content="Ahmed Yimam Hassen">
@@ -31,7 +31,7 @@
   "name": "Ahmed Yimam Hassen",
   "url": "https://ahmed-hassen.github.io/",
   "image": "https://ahmed-hassen.github.io/profile.jpg",
-  "jobTitle": "Machine Learning Engineer | Physical AI | Robotics",
+  "jobTitle": "ML & Robotics Engineer | Robot Perception & Learning",
   "worksFor": {
     "@type": "Organization",
     "name": "Coaxial AI",
@@ -117,7 +117,7 @@
     <div class="hero-head">
       <div class="hero-text">
         <h1 class="hero-title">Ahmed Yimam Hassen</h1>
-        <p class="hero-role">Machine Learning Engineer | Physical AI | Robotics</p>
+        <p class="hero-role">ML &amp; Robotics Engineer | Robot Perception &amp; Learning</p>
         <p class="hero-meta">Melbourne, Australia</p>
         <ul class="hero-links">
           <li><a href="mailto:ahmed.hassen@outlook.com.au">Email</a></li>
@@ -130,12 +130,11 @@
     </div>
     <div class="hero-summary">
       <p class="hero-tagline">
-        I am a Machine Learning Engineer in robotics at
+        I build perception and learning systems that let robots see, localise
+        and manipulate in the real world, from RGB-D cameras to deployment on
+        real arms. I am currently a Machine Learning Engineer at
         <a href="https://coaxial-ai.com/" target="_blank" rel="noopener">Coaxial AI</a>,
-        which builds AI-enabled robots for data centre construction. I work across
-        the manipulation stack, from MuJoCo models and controllers to an end-to-end
-        vision-language-action pipeline that runs from teleoperation data to
-        on-robot inference.
+        working on robot learning and manipulation.
       </p>
       <p class="hero-tagline">
         I am also a Ph.D. candidate in Engineering at
@@ -150,8 +149,7 @@
         Before Monash, I completed a Master of Engineering in Aerospace Science
         and Technology at
         <a href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener">Beihang University</a>,
-        where my thesis explored attitude control of solar sail spacecraft with
-        adaptive fuzzy logic controllers. I hold a Bachelor of Engineering in
+        where I worked on spacecraft attitude control. I hold a Bachelor of Engineering in
         Mechanical Design, Manufacturing and Automation from
         <a href="https://en.uestc.edu.cn/" target="_blank" rel="noopener">UESTC</a>.
       </p>
@@ -188,7 +186,7 @@
                  aria-label="A UR5 arm seating a glass curtain wall module under a learned admittance controller"></video>
         </div>
         <div class="work-text">
-          <h3 class="work-title">Sim-to-real RL for contact-rich installation</h3>
+          <h3 class="work-title">Sim-to-real RL for contact-rich manipulation</h3>
           <p class="work-body">
             A Soft Actor-Critic policy tunes 6D stiffness online to seat a glass
             module on a real UR5. Trained in MuJoCo, deployed with no fine-tuning.
@@ -198,6 +196,26 @@
             <li><strong>Zero-shot</strong> transfer to the UR5</li>
           </ul>
           <p class="work-links">Paper under review at IEEE T-ASE</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-media work-media-figure">
+          <span class="work-badge">Pipeline</span>
+          <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
+               alt="Two-stage pipeline: segmentation, then corner extraction and PnP to estimate the slot pose">
+        </div>
+        <div class="work-text">
+          <h3 class="work-title">Markerless 6D pose estimation from one camera</h3>
+          <p class="work-body">
+            Segmentation, corner extraction and PnP, refined by a learned SE(3)
+            residual correction, to locate installation slots without markers.
+          </p>
+          <ul class="work-stats">
+            <li><strong>6.7&times;</strong> lower translation error</li>
+            <li><strong>14.3&times;</strong> lower rotation error</li>
+          </ul>
+          <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a> <a href="6d-pose.pdf">PDF</a></p>
         </div>
       </article>
 
@@ -218,10 +236,10 @@
           <span class="compare-hint" aria-hidden="true">Drag to compare</span>
         </div>
         <div class="work-text">
-          <h3 class="work-title">Facade segmentation on real footage</h3>
+          <h3 class="work-title">Real-time segmentation for robot perception</h3>
           <p class="work-body">
-            Lightweight segmentation models pick out frames (orange) and glass
-            (blue) on real building facades, so a robot can find where the next
+            Lightweight models pick out frames (orange) and glass (blue) on real
+            building facades, so a robot can find where the next curtain wall
             module goes. Drag across the video to compare.
           </p>
           <ul class="work-stats">
@@ -240,36 +258,16 @@
                  aria-label="A simulated UR5 placing a module onto four different facade layouts in MuJoCo"></video>
         </div>
         <div class="work-text">
-          <h3 class="work-title">Markerless 3D localisation for installation</h3>
+          <h3 class="work-title">RGB-D target localisation for robot placement</h3>
           <p class="work-body">
-            FacNet finds the target slot from a single RGB-D camera, evaluated in
-            MuJoCo across different facade layouts.
+            FacNet finds the target slot from a single RGB-D camera, tested in
+            MuJoCo on curtain wall installation across different facade layouts.
           </p>
           <ul class="work-stats">
             <li><strong>86.82%</strong> mIoU</li>
             <li><strong>96 FPS</strong> with 10.1M parameters</li>
           </ul>
           <p class="work-links"><a href="https://doi.org/10.1016/j.robot.2026.105864" target="_blank" rel="noopener">Read the paper</a> <a href="facnet.pdf">PDF</a></p>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-media work-media-figure">
-          <span class="work-badge">Pipeline</span>
-          <img src="6d-pose.jpg" width="490" height="483" loading="lazy"
-               alt="Two-stage pipeline: segmentation, then corner extraction and PnP to estimate the slot pose">
-        </div>
-        <div class="work-text">
-          <h3 class="work-title">Markerless 6D pose estimation</h3>
-          <p class="work-body">
-            Segmentation, corner extraction and PnP from one camera, refined by a
-            learned SE(3) residual correction.
-          </p>
-          <ul class="work-stats">
-            <li><strong>6.7&times;</strong> lower translation error</li>
-            <li><strong>14.3&times;</strong> lower rotation error</li>
-          </ul>
-          <p class="work-links"><a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">Read the paper</a> <a href="6d-pose.pdf">PDF</a></p>
         </div>
       </article>
 
@@ -280,19 +278,9 @@
     <h2 class="section-title">Skills</h2>
     <div class="skills">
       <div class="skill-group">
-        <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg>
-        <h3 class="skill-title">ML workflow</h3>
-        <p class="skill-text">Automated data pipelines, dataset curation and quality gates, benchmarking and model selection, training and fine-tuning, latency profiling, quantisation/pruning and synthetic data.</p>
-      </div>
-      <div class="skill-group">
         <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <h3 class="skill-title">ML and computer vision</h3>
-        <p class="skill-text">PyTorch, OpenCV, CNNs, Vision Transformers, YOLO, VLMs, VLA models, Diffusion Policy and ACT.</p>
-      </div>
-      <div class="skill-group">
-        <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg>
-        <h3 class="skill-title">RL and simulation</h3>
-        <p class="skill-text">MuJoCo, Isaac Sim/Isaac Lab, Gymnasium, Stable-Baselines3, SAC/PPO/TD3/DDPG and sim-to-real transfer.</p>
+        <h3 class="skill-title">Robot perception</h3>
+        <p class="skill-text">6D pose estimation, PnP, camera calibration, RGB-D back-projection, semantic segmentation, OpenCV and real-time inference on robot hardware.</p>
       </div>
       <div class="skill-group">
         <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18.5" width="9" height="3" rx="1"/><path d="M7.5 18.5V15"/><circle cx="7.5" cy="12.5" r="2.5"/><path d="M9.3 10.7L13.7 6.3"/><circle cx="15.5" cy="4.5" r="2.5"/><path d="M17.3 6.3l2.2 2.2M19.5 8.5l1.5-1.5M19.5 8.5l-1.5 1.5"/></svg>
@@ -300,9 +288,19 @@
         <p class="skill-text">ROS/ROS 2, MoveIt, impedance and admittance control, force/torque control, PID and teleoperation.</p>
       </div>
       <div class="skill-group">
+        <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg>
+        <h3 class="skill-title">RL and simulation</h3>
+        <p class="skill-text">MuJoCo, Isaac Sim/Isaac Lab, Gymnasium, Stable-Baselines3, SAC/PPO/TD3/DDPG and sim-to-real transfer.</p>
+      </div>
+      <div class="skill-group">
+        <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg>
+        <h3 class="skill-title">Machine learning</h3>
+        <p class="skill-text">PyTorch, CNNs, Vision Transformers, YOLO, VLMs, VLA models, Diffusion Policy and ACT; data pipelines, dataset curation, training, latency profiling and quantisation.</p>
+      </div>
+      <div class="skill-group">
         <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>
         <h3 class="skill-title">Hardware</h3>
-        <p class="skill-text">UR5, Anvil OpenArm v2, 6-axis F/T sensors, vacuum grippers, RGB cameras and real-time control loops.</p>
+        <p class="skill-text">UR5, 6-axis F/T sensors, vacuum grippers, RGB cameras and real-time control loops.</p>
       </div>
       <div class="skill-group">
         <svg class="skill-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></svg>
@@ -324,30 +322,25 @@
         <div class="timeline-body">
           <h3 class="timeline-role">ML Engineer, Robotics</h3>
           <p class="timeline-org">Coaxial AI &mdash; AI-enabled robots for data centre construction</p>
-          <ul class="timeline-list">
-            <li>Built the manipulation stack from simulation to real hardware: MuJoCo model and controllers, validated in sim and deployed on the Anvil OpenArm v2.</li>
-            <li>Developed the end-to-end VLA pipeline with a senior ML engineer, from teleoperation data collection to cloud GPU training and on-robot inference.</li>
-            <li>Showed in simulation that classical control couldn't handle contact-rich insertion, saving about three weeks of hardware effort and moving the team to a hybrid classical&ndash;learning approach.</li>
-          </ul>
+          <p class="timeline-desc">
+            Robot learning and manipulation, from simulation to real hardware.
+          </p>
         </div>
       </li>
 
       <li class="timeline-item is-current">
         <div class="timeline-meta">
-          <span>2024 &ndash; 2027</span>
+          <span>2024 &ndash; expected 2027</span>
           <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
           <h3 class="timeline-role">Ph.D. Researcher, Machine Learning for Robotics</h3>
           <p class="timeline-org">Monash University, Australia</p>
           <ul class="timeline-list">
-            <li>Owned the ML data strategy end to end: created custom real-world and simulated datasets from scratch, with automated pipelines and quality gates producing a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
-            <li>Architected and trained two segmentation models for deployment on robot hardware: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU, 19 FPS on CPU, about one-seventh the size of comparable baselines) and FacNet (86.82% mIoU at 96 FPS).</li>
-            <li>Made 6D pose estimation reliable by pairing classical PnP with a learned SE(3) residual-correction model, cutting translation error about 6.7&times; and rotation error about 14.3&times; without fiducial markers.</li>
-            <li>Set the latency and accuracy targets for the vision stack and ran the model selection against them (DINOv3 ViTs, YOLO, PIDNet), shipping segmentation + 6D pose under 100 ms end-to-end.</li>
-            <li>Framed contact-rich installation as a learning problem and ran the RL study (SAC, PPO, TD3, DDPG in MuJoCo); chose SAC for variable admittance control, learning 6D Cartesian stiffness gains online at 93.8% success.</li>
-            <li>Drove sim-to-real transfer: deployed the policy zero-shot on a physical UR5 through a containerised (Docker) ROS 2 control interface, with passivity-based energy limits and force-limiting overrides for safe contact.</li>
-            <li>Integrated the full perception-to-control system, from camera calibration and RGB-D back-projection to 3D and 6D robot targets, and published the work as three journal papers, with a fourth under review at IEEE T-ASE (see <a href="#publications">publications</a>).</li>
+            <li>Built the robot perception stack around a single RGB-D camera: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU) and FacNet (86.82% mIoU at 96 FPS) segmentation, and markerless 6D pose that pairs PnP with a learned SE(3) residual correction, cutting translation error about 6.7&times; and rotation error about 14.3&times;. Segmentation and 6D pose run end to end in under 100 ms.</li>
+            <li>Created real and simulated datasets from scratch with automated pipelines and quality gates: a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
+            <li>Trained a SAC policy in MuJoCo for variable admittance control, learning 6D Cartesian stiffness online at 93.8% success, and deployed it zero-shot on a physical UR5 through a Docker ROS 2 interface with passivity-based energy limits for safe contact.</li>
+            <li>Integrated camera calibration, RGB-D back-projection and control into one perception-to-control system, published as three journal papers with a fourth under review at IEEE T-ASE (see <a href="#publications">publications</a>).</li>
           </ul>
         </div>
       </li>
@@ -377,9 +370,8 @@
           <h3 class="timeline-role">Graduate Researcher</h3>
           <p class="timeline-org">Beihang University, China</p>
           <p class="timeline-desc">
-            Master's research on attitude control of solar sail spacecraft using
-            control vanes, including adaptive fuzzy logic controllers that
-            counter random disturbances, simulated in MATLAB.
+            Master's research on adaptive fuzzy attitude control for solar sail
+            spacecraft, simulated in MATLAB.
           </p>
         </div>
       </li>
@@ -437,7 +429,7 @@
 
       <li class="timeline-item is-current">
         <div class="timeline-meta">
-          <span>2024 &ndash; 2027</span>
+          <span>2024 &ndash; expected 2027</span>
           <a class="timeline-logo-link" href="https://www.monash.edu/" target="_blank" rel="noopener"><img class="timeline-logo" src="logos/monash.svg" data-mono alt="Monash University website" loading="lazy"></a>
         </div>
         <div class="timeline-body">
