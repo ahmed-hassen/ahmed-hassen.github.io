@@ -234,6 +234,48 @@
     });
   }
 
+  /* Copy email ---------------------------------------------------- */
+
+  var legacyCopy = function (text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    return ok ? Promise.resolve() : Promise.reject();
+  };
+  var copyText = function (text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  };
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var status = btn.querySelector('.copy-status');
+    var timer;
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy')).then(function () {
+        btn.classList.remove('is-failed');
+        btn.classList.add('is-copied');
+        if (status) status.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (status) status.textContent = '';
+        }, 1800);
+      }, function () {
+        btn.classList.add('is-failed');
+        if (status) status.textContent = 'Copy failed: select the address';
+      });
+    });
+  });
+
   /* Footer year --------------------------------------------------- */
 
   var year = document.getElementById('year');

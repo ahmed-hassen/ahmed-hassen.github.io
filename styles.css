@@ -1165,3 +1165,45 @@ html { scroll-padding-top: 4.5rem; }
 /* Decorative backdrops never make the page scroll sideways
    (clip, unlike hidden, keeps the sticky top bar working) */
 html, body { overflow-x: clip; }
+
+/* Email address with a copy button */
+.email-item, .contact-email { display: inline-flex; align-items: center; gap: .35rem; }
+.contact-email { margin: 1rem 0 0; color: var(--text-muted); }
+.copy-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--border); background: var(--surface); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy-btn svg { grid-area: 1 / 1; }
+.copy-btn .icon-check { display: none; }
+.copy-btn.is-copied { color: var(--accent); }
+.copy-btn.is-copied .icon-copy { display: none; }
+.copy-btn.is-copied .icon-check { display: block; }
+.copy-status {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .15rem .5rem;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.copy-btn.is-copied .copy-status,
+.copy-btn.is-failed .copy-status { opacity: 1; }
