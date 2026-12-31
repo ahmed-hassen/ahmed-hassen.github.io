@@ -194,7 +194,6 @@
             <li><strong>93.8%</strong> success in simulation</li>
             <li><strong>Zero-shot</strong> transfer to the UR5</li>
           </ul>
-          <p class="work-links">Paper under review at IEEE T-ASE</p>
         </div>
       </article>
 
@@ -359,7 +358,7 @@
             <li>Built the robot perception stack around a single RGB-D camera: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU) and FacNet (86.82% mIoU at 96 FPS) segmentation, and markerless 6D pose that pairs PnP with a learned SE(3) residual correction, cutting translation error about 6.7&times; and rotation error about 14.3&times;. Segmentation and 6D pose run end to end in under 100 ms.</li>
             <li>Created real and simulated datasets from scratch with automated pipelines and quality gates: a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
             <li>Trained a SAC policy in MuJoCo for variable admittance control, learning 6D Cartesian stiffness online at 93.8% success, and deployed it zero-shot on a physical UR5 through a Docker ROS 2 interface with passivity-based energy limits for safe contact.</li>
-            <li>Integrated camera calibration, RGB-D back-projection and control into one perception-to-control system, published as three journal papers with a fourth under review at IEEE T-ASE (see <a href="#publications">publications</a>).</li>
+            <li>Integrated camera calibration, RGB-D back-projection and control into one perception-to-control system, published as three journal papers (see <a href="#publications">publications</a>).</li>
           </ul>
         </div>
       </li>
@@ -456,11 +455,6 @@
         <a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Lightweight segmentation model for automated facade installation in high-rise buildings</a>
         <span class="pub-question">Can a model small enough for on-site hardware still segment a facade as well as much larger networks?</span>
         <span class="pub-meta">Hassen, A. Y., Arashpour, M., &amp; Abdi, E. &middot; <em>Advanced Engineering Informatics</em>, 2025 &middot; <a href="lanet.pdf">PDF</a></span>
-      </li>
-      <li>
-        <span class="pub-title">Reinforcement learning-based variable admittance control for robotic curtain wall module installation</span>
-        <span class="pub-question">How can a robot press a glass panel into place firmly enough to seat it, without damaging it?</span>
-        <span class="pub-meta">Hassen, A. Y., Arashpour, M., &amp; Abdi, E. &middot; <em>IEEE Transactions on Automation Science and Engineering</em>, under review</span>
       </li>
     </ul>
 
