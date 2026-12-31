@@ -83,7 +83,7 @@
     document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 
@@ -130,31 +130,17 @@
     </div>
     <div class="hero-summary">
       <p class="hero-tagline">
-        I work at
+        I'm a Machine Learning Engineer in robotics at
         <a href="https://coaxial-ai.com/" target="_blank" rel="noopener">Coaxial AI</a>
-        as a Machine Learning Engineer in robotics, and I am a Ph.D. candidate in
-        Engineering at
+        and a Ph.D. candidate in Engineering at
         <a href="https://www.monash.edu/" target="_blank" rel="noopener">Monash University</a>.
-        My research sits at the intersection of robotics, computer vision and
-        machine learning, with a focus on robot perception and learning-based
-        manipulation for contact-rich tasks in unstructured, real-world
-        environments. I develop lightweight segmentation and markerless 6D pose
-        estimation from a single RGB-D camera, and reinforcement learning policies
-        that are trained in simulation for contact-rich assembly. More recently,
-        I have been building end-to-end robot learning pipelines, from data
-        preparation to training in the cloud and inference on real hardware.
-      </p>
-      <p class="hero-tagline">
-        Before Monash, I completed a Master of Engineering in Aerospace Science
-        and Technology at
-        <a href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener">Beihang University</a>,
-        where I worked on spacecraft attitude control. I hold a Bachelor of Engineering in
-        Mechanical Design, Manufacturing and Automation from
-        <a href="https://en.uestc.edu.cn/" target="_blank" rel="noopener">UESTC</a>.
-      </p>
-      <p class="hero-tagline">
-        My goal is to close the gap between learned policies and real robot
-        dynamics, so robots can work reliably and safely in the physical world.
+        I work on robot perception and contact-rich manipulation: finding where
+        a part goes with a single RGB-D camera, then fitting it with policies
+        trained in simulation. More recently, I have been building end-to-end
+        robot learning pipelines, from data preparation to training in the cloud
+        and inference on real hardware. My goal is to close the gap between
+        learned policies and real robot dynamics, so robots can work reliably
+        and safely in the physical world.
       </p>
     </div>
     <ul class="hero-stats" aria-label="Highlights">
@@ -173,11 +159,41 @@
     </ul>
   </section>
 
+  <section class="section" id="pipeline">
+    <h2 class="section-title">How it fits together</h2>
+    <p class="steps-intro">
+      My Ph.D. in four steps: a robot finds the empty slot in a building facade
+      with one camera, then seats a glass panel by feel.
+    </p>
+    <ol class="steps">
+      <li>
+        <h3>See</h3>
+        <p>A small network, LANet, labels every pixel as frame, glass or background.</p>
+        <a href="https://www.sciencedirect.com/science/article/pii/S1474034625002678" target="_blank" rel="noopener">Segmentation paper</a>
+      </li>
+      <li>
+        <h3>Locate</h3>
+        <p>The outline gives the position and tilt of the empty slot, without markers.</p>
+        <a href="https://www.sciencedirect.com/science/article/pii/S0957417426027818" target="_blank" rel="noopener">6D pose paper</a>
+      </li>
+      <li>
+        <h3>Hand over</h3>
+        <p>The robot takes that estimate as its target, including any error in it.</p>
+        <a href="demo/">Try it in the demo</a>
+      </li>
+      <li>
+        <h3>Feel</h3>
+        <p>A learned controller adjusts its stiffness as the panel makes contact.</p>
+        <a href="#contact-rich">See the real robot</a>
+      </li>
+    </ol>
+  </section>
+
   <section class="section" id="work">
     <h2 class="section-title">Selected work</h2>
     <div class="work-grid">
 
-      <article class="work-card work-featured">
+      <article class="work-card work-featured" id="contact-rich">
         <div class="work-media">
           <span class="work-badge">Real robot</span>
           <video autoplay muted loop playsinline preload="auto" data-play-in-view data-speed="2"
@@ -199,18 +215,19 @@
       </article>
 
       <article class="work-card work-featured">
-        <div class="work-media">
+        <div class="work-media work-media-wide">
           <span class="work-badge">Interactive demo</span>
           <video autoplay muted loop playsinline preload="metadata" data-play-in-view
-                 poster="work/pixels-to-panel.jpg" src="work/pixels-to-panel.mp4"
-                 aria-label="Simulation: a network outlines the frame and glass, then two UR5 arms seat a panel in the empty slot"></video>
+                 poster="work/three-errors.jpg" src="work/three-errors.mp4"
+                 aria-label="Simulation: a UR5 arm with the learned controller and three slot errors. It seats the panel with a small error and with 8 mm sideways error, and jams with 7 mm and tilt"></video>
         </div>
         <div class="work-text">
           <h3 class="work-title">From pixels to a seated panel</h3>
           <p class="work-body">
-            LANet finds the empty slot in a simulated camera view, and the robot
-            seats the panel by feel. Change the camera angle or the slot error
-            and see whether it still fits.
+            In simulation, LANet finds the empty slot and the robot seats the
+            panel by feel. Here the learned controller is given three wrong
+            slots, at twice real speed: it seats two and jams on the third. Change the camera angle
+            or the slot error and see whether it still fits.
           </p>
           <p class="work-links"><a href="demo/">Open the demo</a></p>
         </div>
