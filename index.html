@@ -140,7 +140,7 @@
         manipulation for contact-rich tasks in unstructured, real-world
         environments. I develop lightweight segmentation and markerless 6D pose
         estimation from a single RGB-D camera, and reinforcement learning policies
-        that transfer zero-shot from simulation to real robot arms. More recently,
+        that are trained in simulation for contact-rich assembly. More recently,
         I have been building end-to-end robot learning pipelines, from data
         preparation to training in the cloud and inference on real hardware.
       </p>
@@ -159,8 +159,8 @@
     </div>
     <ul class="hero-stats" aria-label="Highlights">
       <li>
-        <span class="stat-num" data-count="93.8" data-decimals="1" data-suffix="%">93.8%</span>
-        <span class="stat-label">RL success in simulation, transferred zero-shot to a real UR5</span>
+        <span class="stat-num" data-count="262" data-suffix=" FPS">262 FPS</span>
+        <span class="stat-label">facade segmentation on GPU, with a 1.92M-parameter network</span>
       </li>
       <li>
         <span class="stat-num">&lt;100&nbsp;ms</span>
@@ -185,14 +185,15 @@
                  aria-label="A UR5 arm seating a glass curtain wall module under a learned admittance controller"></video>
         </div>
         <div class="work-text">
-          <h3 class="work-title">Sim-to-real RL for contact-rich manipulation</h3>
+          <h3 class="work-title">Reinforcement learning for contact-rich manipulation</h3>
           <p class="work-body">
-            A Soft Actor-Critic policy tunes 6D stiffness online to seat a glass
-            module on a real UR5. Trained in MuJoCo, deployed with no fine-tuning.
+            A Soft Actor-Critic policy, trained in MuJoCo, adjusts the robot's
+            stiffness online as it seats a glass module. The video shows a run on
+            a real UR5.
           </p>
           <ul class="work-stats">
-            <li><strong>93.8%</strong> success in simulation</li>
-            <li><strong>Zero-shot</strong> transfer to the UR5</li>
+            <li><strong>SAC</strong> policy trained in MuJoCo</li>
+            <li><strong>6D</strong> stiffness tuned online</li>
           </ul>
         </div>
       </article>
@@ -357,7 +358,7 @@
           <ul class="timeline-list">
             <li>Built the robot perception stack around a single RGB-D camera: LANet (84.26% mIoU, 1.92M parameters, 262 FPS on GPU) and FacNet (86.82% mIoU at 96 FPS) segmentation, and markerless 6D pose that pairs PnP with a learned SE(3) residual correction, cutting translation error about 6.7&times; and rotation error about 14.3&times;. Segmentation and 6D pose run end to end in under 100 ms.</li>
             <li>Created real and simulated datasets from scratch with automated pipelines and quality gates: a 9,191-image hybrid sim/real segmentation dataset and a 10,000-sample pose-error dataset.</li>
-            <li>Trained a SAC policy in MuJoCo for variable admittance control, learning 6D Cartesian stiffness online at 93.8% success, and deployed it zero-shot on a physical UR5 through a Docker ROS 2 interface with passivity-based energy limits for safe contact.</li>
+            <li>Trained a SAC policy in MuJoCo for variable admittance control, learning 6D Cartesian stiffness online, and built a Docker ROS 2 interface with passivity-based energy limits to run it on a physical UR5.</li>
             <li>Integrated camera calibration, RGB-D back-projection and control into one perception-to-control system, published as three journal papers (see <a href="#publications">publications</a>).</li>
           </ul>
         </div>
